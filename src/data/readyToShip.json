@@ -1006,20 +1006,7 @@
     "name": "X-Ring Authority .22lr",
     "slug": "x-ring-authority-22lr",
     "price": 4534.0,
-    "packages": [
-      {
-        "label": "Rifle Only",
-        "price": 4534.0
-      },
-      {
-        "label": "Rifle + Custom Case (no scope)",
-        "price": 4996.0
-      },
-      {
-        "label": "Rifle + Arken Scope + Custom Case",
-        "price": 5495.0
-      }
-    ],
+    "packages": [],
     "inStock": true,
     "platform": "rimfire",
     "caliber": "22LR",
@@ -1363,20 +1350,7 @@
     "name": "X-Shot Precision Valkyrie .22lr",
     "slug": "x-shot-precision-valkyrie-22lr",
     "price": 4699.0,
-    "packages": [
-      {
-        "label": "Rifle Only",
-        "price": 4699.0
-      },
-      {
-        "label": "Rifle + Custom Case (no scope)",
-        "price": 4833.95
-      },
-      {
-        "label": "Rifle + Arken Scope + Custom Case",
-        "price": 5252.0
-      }
-    ],
+    "packages": [],
     "inStock": true,
     "platform": "rimfire",
     "caliber": "22LR",
