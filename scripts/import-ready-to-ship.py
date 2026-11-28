@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from copy_fixes import canonical_slug, fix_copy  # noqa: E402
+from copy_fixes import apply_storefront_specs, canonical_slug, fix_copy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = "https://cybexprecisiongunworx.com"
@@ -293,7 +293,7 @@ def main():
             # Disambiguate cloned descriptions using the uploaded studio image build code
             code = img_code
 
-        groups = groups_d if groups_d else groups_s
+        groups = apply_storefront_specs(slug, groups_d if groups_d else groups_s)
         # Package prices are written in the WooCommerce short description.
         # The long description usually has the spec list and no cost lines.
         packages = packages_d or packages_s

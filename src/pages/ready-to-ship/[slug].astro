@@ -173,7 +173,7 @@ const productOffers =
                             <dt>{it.label}</dt>
                             <dd>{it.value}</dd>
                           </>
-                        ) : /See Accessories for Custom Case/i.test(it.value) ? (
+                        ) : /See Accessories for (?:Scope and )?Custom Case/i.test(it.value) ? (
                           <dd class="rd-spec-full">
                             <a href="/shop/custom-rifle-case/" style="color: var(--cpg-accent); text-decoration: underline;">
                               {it.value} →
