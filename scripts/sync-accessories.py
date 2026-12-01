@@ -26,10 +26,14 @@ IMG_DIR = ROOT / "public" / "images" / "products"
 
 
 def is_performance_category(cat):
-    """True only for an explicit WooCommerce Performance Upgrades category."""
+    """WooCommerce category slug `performance` (name Performance) or a performance-upgrades slug."""
     slug = (cat.get("slug") or "").lower().replace("_", "-")
-    name = re.sub(r"\s+", " ", (cat.get("name") or "").lower())
-    return slug in {PERFORMANCE_SLUG, "performance-upgrade"} or "performance upgrade" in name
+    name = re.sub(r"\s+", " ", (cat.get("name") or "").strip().lower())
+    return slug in {PERFORMANCE_SLUG, "performance-upgrade", "performance"} or name in {
+        "performance",
+        "performance upgrade",
+        "performance upgrades",
+    }
 
 
 def curl(url, dest=None):
@@ -99,7 +103,11 @@ def main():
     for product in items:
         slugs = {(c.get("slug") or "").lower().replace("_", "-") for c in product.get("categories") or []}
         names = {re.sub(r"\s+", " ", (c.get("name") or "").lower()) for c in product.get("categories") or []}
-        if PERFORMANCE_SLUG in slugs or "performance-upgrade" in slugs or any("performance upgrade" in n for n in names):
+        if slugs & {PERFORMANCE_SLUG, "performance-upgrade", "performance"} or names & {
+            "performance",
+            "performance upgrade",
+            "performance upgrades",
+        }:
             performance_ids.add(product["id"])
     IMG_DIR.mkdir(parents=True, exist_ok=True)
 

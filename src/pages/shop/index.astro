@@ -73,7 +73,7 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
 
       <!-- Category Filter -->
       <div class="category-filter" id="category-filter">
-        {categories.filter((cat) => cat.slug !== 'performance-upgrades').map((cat) => (
+        {categories.map((cat) => (
           <button
             type="button"
             class={`category-btn ${cat.slug === 'all' ? 'active' : ''}`}
@@ -82,9 +82,6 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
             {cat.name}
           </button>
         ))}
-        <a href="/shop/performance-upgrades/" class="category-btn" style="text-decoration: none;">
-          Performance Upgrades
-        </a>
         <a href="/ready-to-ship/" class="category-btn" style="text-decoration: none;">
           Ready to Ship Rifles ({rifles.length}) →
         </a>

@@ -838,7 +838,9 @@
           }
         ]
       }
-    ]
+    ],
+    "certifiedPreOwned": true,
+    "readyToShip": false
   },
   {
     "id": "rts-rx-03-2a-prairie-ghost",
@@ -1705,6 +1707,8 @@
           }
         ]
       }
-    ]
+    ],
+    "certifiedPreOwned": true,
+    "readyToShip": false
   }
 ]

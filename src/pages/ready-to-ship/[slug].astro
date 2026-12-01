@@ -4,11 +4,11 @@ import RifleCard from '../../components/RifleCard.astro';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 import NotifyMe from '../../components/NotifyMe.astro';
 import {
-  rifles, rifleUrl, formatPrice, fromPrice, RTS_CATEGORY, type Rifle,
+  catalogRifles, rifleUrl, formatPrice, fromPrice, RTS_CATEGORY, type Rifle,
 } from '../../data/readyToShip';
 
 export function getStaticPaths() {
-  return rifles.map((rifle) => ({ params: { slug: rifle.slug }, props: { rifle } }));
+  return catalogRifles.map((rifle) => ({ params: { slug: rifle.slug }, props: { rifle } }));
 }
 
 const { rifle } = Astro.props as { rifle: Rifle };
@@ -18,7 +18,7 @@ const base = fromPrice(rifle);
 const hasPackages = rifle.packages.length > 0;
 const firstPackage = rifle.packages[0]?.label ?? '';
 const mainBg = rifle.imageBgs?.[0] ?? '#ffffff';
-const related = rifles
+const related = catalogRifles
   .filter((r) => r.id !== rifle.id)
   .sort((a, b) => (a.platform === rifle.platform ? -1 : 1) - (b.platform === rifle.platform ? -1 : 1) || Math.abs(fromPrice(a) - base) - Math.abs(fromPrice(b) - base))
   .slice(0, 4);

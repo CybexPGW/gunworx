@@ -249,24 +249,46 @@ def code_from_images(image_urls):
     return None
 
 
-def certified_preowned_ids():
-    """Keep storefront-only certifiedPreOwned flags across a catalog sync."""
-    if not OUT_JSON.exists():
-        return set()
-    try:
-        rows = json.loads(OUT_JSON.read_text())
-    except Exception:
-        return set()
-    return {row.get("wooId") for row in rows if row.get("certifiedPreOwned") is True}
+PREOWNED_SLUGS = {"pre-owned-firearms", "pre-owned", "certified-pre-owned"}
+PREOWNED_NAMES = {"pre-owned", "pre-owned firearms", "certified pre-owned"}
+RTS_SLUG = "ready-to-ship-firearms"
+
+
+def category_slugs(product):
+    return {(c.get("slug") or "").lower().replace("_", "-") for c in product.get("categories") or []}
+
+
+def category_names(product):
+    return {
+        re.sub(r"\s+", " ", (c.get("name") or "").strip().lower())
+        for c in product.get("categories") or []
+    }
+
+
+def is_preowned_product(product):
+    return bool(category_slugs(product) & PREOWNED_SLUGS) or bool(category_names(product) & PREOWNED_NAMES)
+
+
+def is_ready_to_ship_product(product):
+    return RTS_SLUG in category_slugs(product)
+
+
+def is_shop_accessory(product):
+    """Accessories and Performance products are shop items, not rifles."""
+    slugs = category_slugs(product)
+    names = category_names(product)
+    if "accessories" in slugs:
+        return True
+    if slugs & {"performance", "performance-upgrades", "performance-upgrade"}:
+        return True
+    if names & {"performance", "performance upgrade", "performance upgrades"}:
+        return True
+    return False
 
 
 def main():
-    preowned = certified_preowned_ids()
     all_items = fetch_json(f"{STORE}/api/wc/store/products?per_page=100")
-    items = [
-        p for p in all_items
-        if ACCESSORIES_SLUG not in [c["slug"] for c in p.get("categories", [])]
-    ]
+    items = [p for p in all_items if not is_shop_accessory(p)]
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path = IMG_DIR / ".manifest.json"
     manifest = {}
@@ -365,8 +387,14 @@ def main():
             "description": desc_paras,
             "specGroups": groups,
         })
-        if p["id"] in preowned:
+        preowned_now = is_preowned_product(p)
+        # A rifle in both Ready To Ship Firearms and Pre-Owned stays on All.
+        # A rifle only in Pre-Owned is listed on the certified pre-owned page.
+        listed_ready = is_ready_to_ship_product(p) or not preowned_now
+        if preowned_now:
             rifles[-1]["certifiedPreOwned"] = True
+        if not listed_ready:
+            rifles[-1]["readyToShip"] = False
         print(f"✓ {rifles[-1]['name']} ({code})  ${price:,.2f}  {platform}  {len(images)} img  {len(packages)} pkg", file=sys.stderr)
 
     # Clean up any stale .webp files from removed rifles or old extra images
