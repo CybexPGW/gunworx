@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import RifleCard from '../../components/RifleCard.astro';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 import NotifyMe from '../../components/NotifyMe.astro';
-import { rifles, rifleUrl, fromPrice, RTS_CATEGORY } from '../../data/readyToShip';
+import { rifles, certifiedPreOwnedRifles, rifleUrl, fromPrice, RTS_CATEGORY } from '../../data/readyToShip';
 
 const sorted = [...rifles].sort((a, b) => fromPrice(a) - fromPrice(b));
 const count = (p: string) => rifles.filter((r) => r.platform === p).length;
@@ -83,6 +83,9 @@ const site = 'https://cybexprecisiongunworx.com';
               {f.label} <span class="rts-count">{f.n}</span>
             </button>
           ))}
+          <a href="/ready-to-ship/certified-pre-owned/" class="category-btn" id="rts-filter-certified-pre-owned" style="text-decoration: none;">
+            Certified Pre-Owned <span class="rts-count">{certifiedPreOwnedRifles.length}</span>
+          </a>
         </div>
         <label class="rts-sort">
           <span>Sort</span>
@@ -131,7 +134,7 @@ const site = 'https://cybexprecisiongunworx.com';
 <script>
   const grid = document.getElementById('rts-grid');
   const items = grid ? Array.from(grid.querySelectorAll<HTMLElement>('.rts-item')) : [];
-  const buttons = document.querySelectorAll<HTMLButtonElement>('#rts-filter .category-btn');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#rts-filter button.category-btn');
   const sortSel = document.getElementById('rts-sort') as HTMLSelectElement | null;
 
   buttons.forEach((btn) =>

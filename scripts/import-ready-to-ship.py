@@ -249,7 +249,19 @@ def code_from_images(image_urls):
     return None
 
 
+def certified_preowned_ids():
+    """Keep storefront-only certifiedPreOwned flags across a catalog sync."""
+    if not OUT_JSON.exists():
+        return set()
+    try:
+        rows = json.loads(OUT_JSON.read_text())
+    except Exception:
+        return set()
+    return {row.get("wooId") for row in rows if row.get("certifiedPreOwned") is True}
+
+
 def main():
+    preowned = certified_preowned_ids()
     all_items = fetch_json(f"{STORE}/api/wc/store/products?per_page=100")
     items = [
         p for p in all_items
@@ -353,6 +365,8 @@ def main():
             "description": desc_paras,
             "specGroups": groups,
         })
+        if p["id"] in preowned:
+            rifles[-1]["certifiedPreOwned"] = True
         print(f"✓ {rifles[-1]['name']} ({code})  ${price:,.2f}  {platform}  {len(images)} img  {len(packages)} pkg", file=sys.stderr)
 
     # Clean up any stale .webp files from removed rifles or old extra images

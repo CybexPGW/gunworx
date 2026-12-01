@@ -43,6 +43,12 @@ export const GET: APIRoute = async () => {
       priority: '0.95',
     },
     {
+      loc: `${SITE}/ready-to-ship/certified-pre-owned/`,
+      lastmod: buildDate,
+      changefreq: 'daily',
+      priority: '0.85',
+    },
+    {
       loc: `${SITE}/shop/`,
       lastmod: buildDate,
       changefreq: 'weekly',
