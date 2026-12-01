@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { rifles, rifleUrl } from '../data/readyToShip';
+import { catalogRifles, rifleUrl } from '../data/readyToShip';
 import { products } from '../data/products';
 import { getPosts, postUrl, SITE } from '../data/blog';
 
@@ -108,7 +108,7 @@ export const GET: APIRoute = async () => {
       changefreq: 'monthly',
       priority: '0.7',
     },
-    ...rifles.map((r): SitemapEntry => ({
+    ...catalogRifles.map((r): SitemapEntry => ({
       loc: `${SITE}${rifleUrl(r)}`,
       lastmod: buildDate,
       changefreq: 'daily',

@@ -1,75 +1,5 @@
 [
   {
-    "id": "wc-32223",
-    "wooId": 32223,
-    "name": "TriggerTech Diamond",
-    "slug": "triggertech-diamond",
-    "sku": "TT Dmd",
-    "price": 335.0,
-    "image": "/images/products/triggertech-diamond.webp",
-    "images": [
-      "/images/products/triggertech-diamond.webp"
-    ],
-    "category": "tools-parts",
-    "wooCategory": "accessories",
-    "description": "The TriggerTech Diamond Trigger for Remington 700 cloned action firearms are the best-in-class triggers designed to meet the requirements of leading competitive shooters. Our Diamond Trigger is designed with the help of the K & M Shooting Team and several leading Remington 700 cloned action manufacturers.",
-    "fullDescription": [
-      "The TriggerTech Diamond Trigger for Remington 700 cloned action firearms are the best-in-class triggers designed to meet the requirements of leading competitive shooters. Our Diamond Trigger is designed with the help of the K & M Shooting Team and several leading Remington 700 cloned action manufacturers.",
-      "With TriggerTech’s patented Zero Creep Technology™, shooters have described it as the most consistent and crisp breaking trigger they have ever felt. After feeling the crisp break on the Diamond Trigger you will immediately become aware of the creep that exists in all other triggers. Five of the critical Diamond components are assembled as matched set to enable a true zero-creep break, extremely short overtravel, and offers outstanding reliability.",
-      "The TriggerTech Diamond Triggers are made with hardened 440C stainless steel internal components to ensure corrosion resistance and an extended service life. As Zero Creep Technology™ does not rely on coating, polishing or lubricating the key engagement surfaces, trigger pulls will be more consistent from shot to shot, and after thousands of shots more than you ever thought possible."
-    ],
-    "highlights": [
-      "Pull weight range of <4 oz – 32 oz",
-      "Variable Rate Adjustment Technology",
-      "Available with pro curved trigger lever"
-    ],
-    "inStock": true,
-    "featured": true,
-    "specs": {
-      "Pull weight range of <4 oz": "32 oz",
-      "Feature 2": "Variable Rate Adjustment Technology",
-      "Feature 3": "Available with pro curved trigger lever"
-    }
-  },
-  {
-    "id": "wc-32221",
-    "wooId": 32221,
-    "name": "Bix’n Andy Competition",
-    "slug": "bixn-andy-competition",
-    "sku": "BnA 700",
-    "price": 540.0,
-    "image": "/images/products/bixn-andy-competition.webp",
-    "images": [
-      "/images/products/bixn-andy-competition.webp"
-    ],
-    "category": "tools-parts",
-    "wooCategory": "accessories",
-    "description": "A single-stage ball trigger with a pull weight adjustable from 30 to 800 grams, ~1 oz to 1.75 lb. This is the benchrest trigger that set records and moved Bix’n Andy to the top of precision shooting. Drop-in fit for Remington 700 footprint actions, including Remington 700 clones.",
-    "fullDescription": [
-      "A single-stage ball trigger with a pull weight adjustable from 30 to 800 grams, ~1 oz to 1.75 lb. This is the benchrest trigger that set records and moved Bix’n Andy to the top of precision shooting. Drop-in fit for Remington 700 footprint actions, including Remington 700 clones.",
-      "What it is for",
-      "Built for benchrest, F-Class, and precision group shooting, where the lightest, cleanest, most consistent trigger break matters. Less force on the trigger means less disturbance to the rifle as the shot breaks, and that shows up on target. The patented ball design is what sets it apart: offset balls held by a retainer bar collapse almost instantly on release, so the trigger lets go with very low reset force and repeats to the gram.",
-      "Who it is for",
-      "Serious benchrest and F-Class competitors chasing the smallest groups. This is the most precise, most adjustable trigger Bix’n Andy makes, with the widest tuning range and the lightest achievable pull in the lineup."
-    ],
-    "highlights": [
-      "Pull weight: 30 to 800 g, adjustable",
-      "Fits: Remington 700, Remington 700 clones",
-      "Safety: none",
-      "Very short lock time; installs without modifying the action",
-      "Gunsmith fitting recommended"
-    ],
-    "inStock": true,
-    "featured": true,
-    "specs": {
-      "Pull weight": "30 to 800 g, adjustable",
-      "Fits": "Remington 700, Remington 700 clones",
-      "Safety": "none",
-      "Feature 4": "Very short lock time; installs without modifying the action",
-      "Feature 5": "Gunsmith fitting recommended"
-    }
-  },
-  {
     "id": "wc-32200",
     "wooId": 32200,
     "name": "Custom Rifle Case",
@@ -236,40 +166,6 @@
     }
   },
   {
-    "id": "wc-32084",
-    "wooId": 32084,
-    "name": "Precision Tube – Short",
-    "slug": "precision-tube-short",
-    "sku": "BT-S",
-    "price": 135.0,
-    "image": "/images/products/precision-tube-short.webp",
-    "images": [
-      "/images/products/precision-tube-short.webp"
-    ],
-    "category": "tools-parts",
-    "wooCategory": "accessories",
-    "description": "Tube Length – 6″ · Will fit on HoleShot, JNL, and Harrell Tuners · 1-3/8″ x 32 Thread",
-    "fullDescription": [],
-    "highlights": [
-      "Tube Length – 6″",
-      "Will fit on HoleShot, JNL, and Harrell Tuners",
-      "1-3/8″ x 32 Thread",
-      "Clear Anodized Aluminum",
-      "Tube Weight – 3.4 oz",
-      "Sliding Weight – 4.0 oz"
-    ],
-    "inStock": true,
-    "featured": true,
-    "specs": {
-      "Tube Length": "6″",
-      "Feature 2": "Will fit on HoleShot, JNL, and Harrell Tuners",
-      "Feature 3": "1-3/8″ x 32 Thread",
-      "Feature 4": "Clear Anodized Aluminum",
-      "Tube Weight": "3.4 oz",
-      "Sliding Weight": "4.0 oz"
-    }
-  },
-  {
     "id": "wc-32046",
     "wooId": 32046,
     "name": "Aluminum Tuner Cleaner",
@@ -295,78 +191,6 @@
       "Feature 1": "Aluminum Tuner Cleaner",
       "Feature 2": "Use with 3″ Square Cleaning Patch",
       "Feature 3": "Works with PQP, HoleShot, Harrell, and JNL Tuners"
-    }
-  },
-  {
-    "id": "wc-32044",
-    "wooId": 32044,
-    "name": "Precision Tube – Long",
-    "slug": "precision-tubs-large-small",
-    "sku": "BT-L",
-    "price": 135.0,
-    "image": "/images/products/precision-tubs-large-small.webp",
-    "images": [
-      "/images/products/precision-tubs-large-small.webp"
-    ],
-    "category": "tools-parts",
-    "wooCategory": "accessories",
-    "description": "Tube Length – 8″ · Will fit on HoleShot, JNL, and Harrell Tuners · 1-3/8″ x 32 Thread",
-    "fullDescription": [],
-    "highlights": [
-      "Tube Length – 8″",
-      "Will fit on HoleShot, JNL, and Harrell Tuners",
-      "1-3/8″ x 32 Thread",
-      "Clear Anodized Aluminum",
-      "Tube Weight – 4.6 oz",
-      "Sliding Weight – 4.0 oz"
-    ],
-    "inStock": true,
-    "featured": true,
-    "specs": {
-      "Tube Length": "8″",
-      "Feature 2": "Will fit on HoleShot, JNL, and Harrell Tuners",
-      "Feature 3": "1-3/8″ x 32 Thread",
-      "Feature 4": "Clear Anodized Aluminum",
-      "Tube Weight": "4.6 oz",
-      "Sliding Weight": "4.0 oz"
-    }
-  },
-  {
-    "id": "wc-32042",
-    "wooId": 32042,
-    "name": "Mid-Barrel Weight",
-    "slug": "mid-barrel-weight",
-    "sku": "MBW",
-    "price": 80.0,
-    "image": "/images/products/mid-barrel-weight.webp",
-    "images": [
-      "/images/products/mid-barrel-weight.webp"
-    ],
-    "category": "tools-parts",
-    "wooCategory": "accessories",
-    "description": "Aluminum Body · Sorbothane rubber · Reduces Vibrations",
-    "fullDescription": [],
-    "highlights": [
-      "Aluminum Body",
-      "Sorbothane rubber",
-      "Reduces Vibrations",
-      "Stiffens Barrel",
-      "Improves Performance of your Rifle",
-      "Weighs 6.5oz",
-      "Length 3.5″",
-      "Works Best on barrel diameter of .850″-.950″"
-    ],
-    "inStock": true,
-    "featured": true,
-    "specs": {
-      "Feature 1": "Aluminum Body",
-      "Feature 2": "Sorbothane rubber",
-      "Feature 3": "Reduces Vibrations",
-      "Feature 4": "Stiffens Barrel",
-      "Feature 5": "Improves Performance of your Rifle",
-      "Feature 6": "Weighs 6.5oz",
-      "Feature 7": "Length 3.5″",
-      "Feature 8": "Works Best on barrel diameter of .850″-.950″"
     }
   },
   {
@@ -703,6 +527,182 @@
       "Feature 2": "Allows for one-handed rest carry",
       "Feature 3": "Works with Joystick/Heavy Rest or Lite Rest",
       "Feature 4": "Rest sold separately"
+    }
+  },
+  {
+    "id": "wc-32223",
+    "wooId": 32223,
+    "name": "TriggerTech Diamond",
+    "slug": "triggertech-diamond",
+    "sku": "TT Dmd",
+    "price": 335.0,
+    "image": "/images/products/triggertech-diamond.webp",
+    "images": [
+      "/images/products/triggertech-diamond.webp"
+    ],
+    "category": "performance-upgrades",
+    "wooCategory": "performance-upgrades",
+    "description": "The TriggerTech Diamond Trigger for Remington 700 cloned action firearms are the best-in-class triggers designed to meet the requirements of leading competitive shooters. Our Diamond Trigger is designed with the help of the K & M Shooting Team and several leading Remington 700 cloned action manufacturers.",
+    "fullDescription": [
+      "The TriggerTech Diamond Trigger for Remington 700 cloned action firearms are the best-in-class triggers designed to meet the requirements of leading competitive shooters. Our Diamond Trigger is designed with the help of the K & M Shooting Team and several leading Remington 700 cloned action manufacturers.",
+      "With TriggerTech’s patented Zero Creep Technology™, shooters have described it as the most consistent and crisp breaking trigger they have ever felt. After feeling the crisp break on the Diamond Trigger you will immediately become aware of the creep that exists in all other triggers. Five of the critical Diamond components are assembled as matched set to enable a true zero-creep break, extremely short overtravel, and offers outstanding reliability.",
+      "The TriggerTech Diamond Triggers are made with hardened 440C stainless steel internal components to ensure corrosion resistance and an extended service life. As Zero Creep Technology™ does not rely on coating, polishing or lubricating the key engagement surfaces, trigger pulls will be more consistent from shot to shot, and after thousands of shots more than you ever thought possible."
+    ],
+    "highlights": [
+      "Pull weight range of <4 oz – 32 oz",
+      "Variable Rate Adjustment Technology",
+      "Available with pro curved trigger lever"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Pull weight range of <4 oz": "32 oz",
+      "Feature 2": "Variable Rate Adjustment Technology",
+      "Feature 3": "Available with pro curved trigger lever"
+    }
+  },
+  {
+    "id": "wc-32221",
+    "wooId": 32221,
+    "name": "Bix’n Andy Competition",
+    "slug": "bixn-andy-competition",
+    "sku": "BnA 700",
+    "price": 540.0,
+    "image": "/images/products/bixn-andy-competition.webp",
+    "images": [
+      "/images/products/bixn-andy-competition.webp"
+    ],
+    "category": "performance-upgrades",
+    "wooCategory": "performance-upgrades",
+    "description": "A single-stage ball trigger with a pull weight adjustable from 30 to 800 grams, ~1 oz to 1.75 lb. This is the benchrest trigger that set records and moved Bix’n Andy to the top of precision shooting. Drop-in fit for Remington 700 footprint actions, including Remington 700 clones.",
+    "fullDescription": [
+      "A single-stage ball trigger with a pull weight adjustable from 30 to 800 grams, ~1 oz to 1.75 lb. This is the benchrest trigger that set records and moved Bix’n Andy to the top of precision shooting. Drop-in fit for Remington 700 footprint actions, including Remington 700 clones.",
+      "What it is for",
+      "Built for benchrest, F-Class, and precision group shooting, where the lightest, cleanest, most consistent trigger break matters. Less force on the trigger means less disturbance to the rifle as the shot breaks, and that shows up on target. The patented ball design is what sets it apart: offset balls held by a retainer bar collapse almost instantly on release, so the trigger lets go with very low reset force and repeats to the gram.",
+      "Who it is for",
+      "Serious benchrest and F-Class competitors chasing the smallest groups. This is the most precise, most adjustable trigger Bix’n Andy makes, with the widest tuning range and the lightest achievable pull in the lineup."
+    ],
+    "highlights": [
+      "Pull weight: 30 to 800 g, adjustable",
+      "Fits: Remington 700, Remington 700 clones",
+      "Safety: none",
+      "Very short lock time; installs without modifying the action",
+      "Gunsmith fitting recommended"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Pull weight": "30 to 800 g, adjustable",
+      "Fits": "Remington 700, Remington 700 clones",
+      "Safety": "none",
+      "Feature 4": "Very short lock time; installs without modifying the action",
+      "Feature 5": "Gunsmith fitting recommended"
+    }
+  },
+  {
+    "id": "wc-32084",
+    "wooId": 32084,
+    "name": "Precision Tube – Short",
+    "slug": "precision-tube-short",
+    "sku": "BT-S",
+    "price": 135.0,
+    "image": "/images/products/precision-tube-short.webp",
+    "images": [
+      "/images/products/precision-tube-short.webp"
+    ],
+    "category": "performance-upgrades",
+    "wooCategory": "performance-upgrades",
+    "description": "Tube Length – 6″ · Will fit on HoleShot, JNL, and Harrell Tuners · 1-3/8″ x 32 Thread",
+    "fullDescription": [],
+    "highlights": [
+      "Tube Length – 6″",
+      "Will fit on HoleShot, JNL, and Harrell Tuners",
+      "1-3/8″ x 32 Thread",
+      "Clear Anodized Aluminum",
+      "Tube Weight – 3.4 oz",
+      "Sliding Weight – 4.0 oz"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Tube Length": "6″",
+      "Feature 2": "Will fit on HoleShot, JNL, and Harrell Tuners",
+      "Feature 3": "1-3/8″ x 32 Thread",
+      "Feature 4": "Clear Anodized Aluminum",
+      "Tube Weight": "3.4 oz",
+      "Sliding Weight": "4.0 oz"
+    }
+  },
+  {
+    "id": "wc-32044",
+    "wooId": 32044,
+    "name": "Precision Tube – Long",
+    "slug": "precision-tubs-large-small",
+    "sku": "BT-L",
+    "price": 135.0,
+    "image": "/images/products/precision-tubs-large-small.webp",
+    "images": [
+      "/images/products/precision-tubs-large-small.webp"
+    ],
+    "category": "performance-upgrades",
+    "wooCategory": "performance-upgrades",
+    "description": "Tube Length – 8″ · Will fit on HoleShot, JNL, and Harrell Tuners · 1-3/8″ x 32 Thread",
+    "fullDescription": [],
+    "highlights": [
+      "Tube Length – 8″",
+      "Will fit on HoleShot, JNL, and Harrell Tuners",
+      "1-3/8″ x 32 Thread",
+      "Clear Anodized Aluminum",
+      "Tube Weight – 4.6 oz",
+      "Sliding Weight – 4.0 oz"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Tube Length": "8″",
+      "Feature 2": "Will fit on HoleShot, JNL, and Harrell Tuners",
+      "Feature 3": "1-3/8″ x 32 Thread",
+      "Feature 4": "Clear Anodized Aluminum",
+      "Tube Weight": "4.6 oz",
+      "Sliding Weight": "4.0 oz"
+    }
+  },
+  {
+    "id": "wc-32042",
+    "wooId": 32042,
+    "name": "Mid-Barrel Weight",
+    "slug": "mid-barrel-weight",
+    "sku": "MBW",
+    "price": 80.0,
+    "image": "/images/products/mid-barrel-weight.webp",
+    "images": [
+      "/images/products/mid-barrel-weight.webp"
+    ],
+    "category": "performance-upgrades",
+    "wooCategory": "performance-upgrades",
+    "description": "Aluminum Body · Sorbothane rubber · Reduces Vibrations",
+    "fullDescription": [],
+    "highlights": [
+      "Aluminum Body",
+      "Sorbothane rubber",
+      "Reduces Vibrations",
+      "Stiffens Barrel",
+      "Improves Performance of your Rifle",
+      "Weighs 6.5oz",
+      "Length 3.5″",
+      "Works Best on barrel diameter of .850″-.950″"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Feature 1": "Aluminum Body",
+      "Feature 2": "Sorbothane rubber",
+      "Feature 3": "Reduces Vibrations",
+      "Feature 4": "Stiffens Barrel",
+      "Feature 5": "Improves Performance of your Rifle",
+      "Feature 6": "Weighs 6.5oz",
+      "Feature 7": "Length 3.5″",
+      "Feature 8": "Works Best on barrel diameter of .850″-.950″"
     }
   }
 ]

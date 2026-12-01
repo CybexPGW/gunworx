@@ -29,7 +29,12 @@ export interface Rifle {
   images: string[];
   imageBgs?: string[];
   scopedInPhoto?: boolean;
-  /** Storefront-only flag. Set true for a certified pre-owned rifle; the sync keeps it. */
+  /**
+   * False when WooCommerce lists the rifle only under Pre-Owned, not Ready to Ship.
+   * Omitted or true keeps it on the main Ready to Ship list.
+   */
+  readyToShip?: boolean;
+  /** True when WooCommerce lists the rifle in Pre-Owned Firearms. The sync sets this. */
   certifiedPreOwned?: boolean;
   summary: string;
   description: string[];
@@ -39,10 +44,16 @@ export interface Rifle {
 /** Compliance category used by ComplianceNotice / compliance.ts */
 export const RTS_CATEGORY = 'ready-to-ship';
 
-export const rifles: Rifle[] = (data as Rifle[]).filter((r) => r.inStock);
+const inStockRifles: Rifle[] = (data as Rifle[]).filter((r) => r.inStock);
 
-/** In-stock rifles flagged certifiedPreOwned. Empty until a rifle is flagged. */
-export const certifiedPreOwnedRifles = rifles.filter((r) => r.certifiedPreOwned === true);
+/** Every in-stock rifle, including certified pre-owned, for detail pages and the sitemap. */
+export const catalogRifles = inStockRifles;
+
+/** Ready to Ship inventory. Pre-owned-only rifles stay off this list. */
+export const rifles: Rifle[] = inStockRifles.filter((r) => r.readyToShip !== false);
+
+/** In-stock rifles in the WooCommerce Pre-Owned category. */
+export const certifiedPreOwnedRifles = inStockRifles.filter((r) => r.certifiedPreOwned === true);
 
 export const rifleUrl = (r: Rifle) => `/ready-to-ship/${r.slug}/`;
 
