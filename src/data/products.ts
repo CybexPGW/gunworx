@@ -31,6 +31,10 @@ export const categories = [
   { name: 'Optics & Cases', slug: 'optics-cases' },
   { name: 'Rests & Front Tops', slug: 'rests-tops' },
   { name: 'Tools & Accessories', slug: 'tools-parts' },
+  { name: 'Performance Upgrades', slug: 'performance-upgrades' },
 ];
 
 export const products: Product[] = data as Product[];
+
+/** Shop items whose WooCommerce category is Performance Upgrades. */
+export const performanceUpgrades = products.filter((p) => p.category === 'performance-upgrades');

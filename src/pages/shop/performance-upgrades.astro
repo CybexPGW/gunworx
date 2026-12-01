@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categories, performanceUpgrades } from '../../data/products';
+import { rifles } from '../../data/readyToShip';
+import ProductCard from '../../components/ProductCard.astro';
+import ComplianceNotice from '../../components/ComplianceNotice.astro';
+
+const filterCategories = categories.filter((cat) => cat.slug !== 'performance-upgrades');
+---
+
+<BaseLayout
+  title="Performance Upgrades"
+  description="Performance upgrades for Cybex Precision Gunworx rifles. Contact the shop for parts that are not listed yet."
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      ...(performanceUpgrades.length
+        ? [{
+            "@type": "ItemList",
+            "name": "Performance Upgrades",
+            "itemListElement": performanceUpgrades.map((p, idx) => ({
+              "@type": "ListItem",
+              "position": idx + 1,
+              "url": `https://cybexprecisiongunworx.com/shop/${p.slug}/`,
+              "name": p.name,
+            })),
+          }]
+        : []),
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cybexprecisiongunworx.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Shop", "item": "https://cybexprecisiongunworx.com/shop/" },
+          { "@type": "ListItem", "position": 3, "name": "Performance Upgrades", "item": "https://cybexprecisiongunworx.com/shop/performance-upgrades/" },
+        ],
+      },
+    ],
+  })} />
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/shop/">Shop</a>
+        <span>/</span>
+        <span>Performance Upgrades</span>
+      </div>
+      <h1>Performance Upgrades</h1>
+      <p>Parts and upgrades for competition rifles. Listed items are in stock and ready to order.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <ComplianceNotice />
+      <div style="height: var(--space-xl);"></div>
+
+      <div class="category-filter" id="category-filter">
+        {filterCategories.map((cat) => (
+          <a
+            href={cat.slug === 'all' ? '/shop/' : `/shop/?category=${cat.slug}`}
+            class="category-btn"
+            style="text-decoration: none;"
+          >
+            {cat.name}
+          </a>
+        ))}
+        <a href="/shop/performance-upgrades/" class="category-btn active" style="text-decoration: none;" aria-current="page">
+          Performance Upgrades
+        </a>
+        <a href="/ready-to-ship/" class="category-btn" style="text-decoration: none;">
+          Ready to Ship Rifles ({rifles.length}) →
+        </a>
+      </div>
+
+      {performanceUpgrades.length ? (
+        <div class="product-grid">
+          {performanceUpgrades.map((product) => <ProductCard product={product} />)}
+        </div>
+      ) : (
+        <div class="upgrades-empty">
+          <h2>Performance upgrades coming soon</h2>
+          <p>Performance upgrades coming soon — <a href="/contact/">contact us</a>.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <style>
+    .upgrades-empty {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      border: 1px dashed var(--cpg-steel);
+      border-radius: var(--radius-md);
+      text-align: center;
+      background: var(--cpg-dark);
+    }
+    .upgrades-empty h2 {
+      font-size: 1.5rem;
+      margin-bottom: var(--space-md);
+    }
+    .upgrades-empty p {
+      color: var(--cpg-light);
+      margin: 0;
+    }
+    .upgrades-empty a {
+      color: var(--cpg-pure-white);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-weight: 600;
+    }
+  </style>
+</BaseLayout>

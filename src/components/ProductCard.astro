@@ -1,0 +1,57 @@
+---
+import { categories, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const categoryName = categories.find((c) => c.slug === product.category)?.name;
+---
+
+<article
+  class="product-card"
+  data-category={product.category}
+  itemscope
+  itemtype="https://schema.org/Product"
+>
+  <a href={`/shop/${product.slug}/`} class="product-card-image" style="background: #fff;">
+    <img
+      src={product.image}
+      alt={product.name}
+      loading="lazy"
+      style="object-fit: contain; padding: 12px;"
+    />
+    {product.featured && <span class="product-badge">Featured</span>}
+    {!product.inStock && <span class="product-badge" style="background: var(--cpg-steel);">Sold Out</span>}
+  </a>
+  <div class="product-card-body">
+    {categoryName && <span class="product-category">{categoryName}</span>}
+    <h3 class="product-name" itemprop="name">
+      <a href={`/shop/${product.slug}/`}>{product.name}</a>
+    </h3>
+    <p class="product-desc" itemprop="description">{product.description}</p>
+    <div class="product-footer">
+      <div class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+        <span itemprop="price" content={product.price.toString()}>
+          ${product.price.toFixed(2)}
+        </span>
+        <meta itemprop="priceCurrency" content="USD" />
+        <meta itemprop="availability" content={product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"} />
+      </div>
+      {product.inStock && (
+        <button
+          type="button"
+          class="btn-add-cart"
+          data-wc-add
+          data-wc-id={product.wooId}
+          data-wc-image={product.image}
+          data-wc-url={`/shop/${product.slug}/`}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add
+        </button>
+      )}
+    </div>
+  </div>
+</article>

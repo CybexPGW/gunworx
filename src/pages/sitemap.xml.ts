@@ -49,6 +49,12 @@ export const GET: APIRoute = async () => {
       priority: '0.9',
     },
     {
+      loc: `${SITE}/shop/performance-upgrades/`,
+      lastmod: buildDate,
+      changefreq: 'weekly',
+      priority: '0.85',
+    },
+    {
       loc: `${SITE}/guides/rimfire-vs-centerfire/`,
       lastmod: buildDate,
       changefreq: 'monthly',
