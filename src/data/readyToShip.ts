@@ -29,6 +29,8 @@ export interface Rifle {
   images: string[];
   imageBgs?: string[];
   scopedInPhoto?: boolean;
+  /** Storefront-only flag. Set true for a certified pre-owned rifle; the sync keeps it. */
+  certifiedPreOwned?: boolean;
   summary: string;
   description: string[];
   specGroups: SpecGroup[];
@@ -38,6 +40,9 @@ export interface Rifle {
 export const RTS_CATEGORY = 'ready-to-ship';
 
 export const rifles: Rifle[] = (data as Rifle[]).filter((r) => r.inStock);
+
+/** In-stock rifles flagged certifiedPreOwned. Empty until a rifle is flagged. */
+export const certifiedPreOwnedRifles = rifles.filter((r) => r.certifiedPreOwned === true);
 
 export const rifleUrl = (r: Rifle) => `/ready-to-ship/${r.slug}/`;
 

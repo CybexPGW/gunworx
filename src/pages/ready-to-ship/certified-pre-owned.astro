@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RifleCard from '../../components/RifleCard.astro';
+import { rifles, certifiedPreOwnedRifles, fromPrice } from '../../data/readyToShip';
+
+const sorted = [...certifiedPreOwnedRifles].sort((a, b) => fromPrice(a) - fromPrice(b));
+const count = (p: string) => rifles.filter((r) => r.platform === p).length;
+const filters = [
+  { key: 'all', label: 'All Rifles', n: rifles.length, href: '/ready-to-ship/' },
+  { key: 'rimfire', label: 'Rimfire', n: count('rimfire'), href: '/ready-to-ship/?type=rimfire' },
+  { key: 'centerfire', label: 'Centerfire', n: count('centerfire'), href: '/ready-to-ship/?type=centerfire' },
+].filter((f) => f.key === 'all' || f.n > 0);
+const site = 'https://cybexprecisiongunworx.com';
+---
+
+<BaseLayout
+  title="Certified Pre-Owned Rifles"
+  description="Certified pre-owned precision rifles from Cybex Precision Gunworx. Inspected, test-fired, and ready to ship to your FFL."
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...(sorted.length
+        ? [{
+            '@type': 'ItemList',
+            name: 'Certified Pre-Owned Rifles',
+            itemListElement: sorted.map((r, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              url: `${site}/ready-to-ship/${r.slug}/`,
+              name: r.name,
+            })),
+          }]
+        : []),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+          { '@type': 'ListItem', position: 2, name: 'Ready to Ship', item: `${site}/ready-to-ship/` },
+          { '@type': 'ListItem', position: 3, name: 'Certified Pre-Owned', item: `${site}/ready-to-ship/certified-pre-owned/` },
+        ],
+      },
+    ],
+  })} />
+
+  <div class="page-header rts-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/ready-to-ship/">Ready to Ship</a>
+        <span>/</span>
+        <span>Certified Pre-Owned</span>
+      </div>
+      <h1>Certified Pre-Owned</h1>
+      <p>Inspected rifles from the shop, test-fired and ready to ship to your FFL.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top: var(--space-2xl);">
+    <div class="container">
+      <div class="rts-toolbar">
+        <div class="category-filter" id="rts-filter" role="tablist" aria-label="Filter rifles">
+          {filters.map((f) => (
+            <a href={f.href} class="category-btn" id={`rts-filter-${f.key}`} style="text-decoration: none;">
+              {f.label} <span class="rts-count">{f.n}</span>
+            </a>
+          ))}
+          <a href="/ready-to-ship/certified-pre-owned/" class="category-btn active" id="rts-filter-certified-pre-owned" style="text-decoration: none;" aria-current="page">
+            Certified Pre-Owned <span class="rts-count">{certifiedPreOwnedRifles.length}</span>
+          </a>
+        </div>
+      </div>
+
+      {sorted.length ? (
+        <div class="rts-grid">
+          {sorted.map((r) => (
+            <div class="rts-item">
+              <RifleCard rifle={r} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="cpo-empty">
+          <h2>Certified pre-owned rifles coming soon</h2>
+          <p>Certified pre-owned rifles coming soon — <a href="/contact/">contact us</a>.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <style>
+    .rts-toolbar { margin-bottom: var(--space-2xl); }
+    .rts-toolbar .category-filter { margin-bottom: 0; justify-content: flex-start; }
+    .rts-count {
+      display: inline-block;
+      min-width: 1.6em;
+      margin-left: 4px;
+      padding: 1px 6px;
+      font-size: 0.7em;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .rts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
+      gap: var(--space-xl);
+    }
+    .rts-item { display: flex; }
+    .rts-item > :global(*) { flex: 1; }
+    .cpo-empty {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      border: 1px dashed var(--cpg-steel);
+      border-radius: var(--radius-md);
+      text-align: center;
+      background: var(--cpg-dark);
+    }
+    .cpo-empty h2 { font-size: 1.5rem; margin-bottom: var(--space-md); }
+    .cpo-empty p { color: var(--cpg-light); margin: 0; }
+    .cpo-empty a {
+      color: var(--cpg-pure-white);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-weight: 600;
+    }
+  </style>
+</BaseLayout>
