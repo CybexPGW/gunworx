@@ -20,8 +20,16 @@ from copy_fixes import canonical_slug, fix_copy  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 STORE = "https://cybexprecisiongunworx.com"
 CATEGORY_SLUG = "accessories"
+PERFORMANCE_SLUG = "performance-upgrades"
 OUT_JSON = ROOT / "src" / "data" / "accessories.json"
 IMG_DIR = ROOT / "public" / "images" / "products"
+
+
+def is_performance_category(cat):
+    """True only for an explicit WooCommerce Performance Upgrades category."""
+    slug = (cat.get("slug") or "").lower().replace("_", "-")
+    name = re.sub(r"\s+", " ", (cat.get("name") or "").lower())
+    return slug in {PERFORMANCE_SLUG, "performance-upgrade"} or "performance upgrade" in name
 
 
 def curl(url, dest=None):
@@ -78,6 +86,21 @@ def main():
     cats = fetch_json(f"{STORE}/api/wc/store/products/categories?per_page=100")
     cat = next(c for c in cats if c["slug"] == CATEGORY_SLUG)
     items = fetch_json(f"{STORE}/api/wc/store/products?category={cat['id']}&per_page=100")
+    # Products already in Accessories stay in their current shop groups unless
+    # WooCommerce also places them in an explicit Performance Upgrades category.
+    performance_ids = set()
+    seen_ids = {p["id"] for p in items}
+    for perf_cat in (c for c in cats if is_performance_category(c) and c["id"] != cat["id"]):
+        for product in fetch_json(f"{STORE}/api/wc/store/products?category={perf_cat['id']}&per_page=100"):
+            performance_ids.add(product["id"])
+            if product["id"] not in seen_ids:
+                items.append(product)
+                seen_ids.add(product["id"])
+    for product in items:
+        slugs = {(c.get("slug") or "").lower().replace("_", "-") for c in product.get("categories") or []}
+        names = {re.sub(r"\s+", " ", (c.get("name") or "").lower()) for c in product.get("categories") or []}
+        if PERFORMANCE_SLUG in slugs or "performance-upgrade" in slugs or any("performance upgrade" in n for n in names):
+            performance_ids.add(product["id"])
     IMG_DIR.mkdir(parents=True, exist_ok=True)
 
     manifest_path = IMG_DIR / ".manifest.json"
@@ -127,12 +150,18 @@ def main():
             summary = " · ".join(bullets[:3]) if bullets else clean_text(p["name"])
 
         name_lower = p["name"].lower()
-        if any(k in name_lower for k in ("arken", "nightforce", "scope", "optic", "case")):
+        if p["id"] in performance_ids:
+            subcat = PERFORMANCE_SLUG
+            woo_category = PERFORMANCE_SLUG
+        elif any(k in name_lower for k in ("arken", "nightforce", "scope", "optic", "case")):
             subcat = "optics-cases"
+            woo_category = "accessories"
         elif "rest" in name_lower or "top" in name_lower or "superfeet" in name_lower:
             subcat = "rests-tops"
+            woo_category = "accessories"
         else:
             subcat = "tools-parts"
+            woo_category = "accessories"
 
         specs = {}
         for i, b in enumerate(bullets, 1):
@@ -155,7 +184,7 @@ def main():
             "image": local_images[0] if local_images else "",
             "images": local_images,
             "category": subcat,
-            "wooCategory": "accessories",
+            "wooCategory": woo_category,
             "description": summary,
             "fullDescription": paras,
             "highlights": bullets,
