@@ -5,7 +5,7 @@ import { rifles } from '../../data/readyToShip';
 import ProductCard from '../../components/ProductCard.astro';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 
-const filterCategories = categories.filter((cat) => cat.slug !== 'performance-upgrades');
+const filterCategories = categories;
 ---
 
 <BaseLayout
@@ -59,17 +59,20 @@ const filterCategories = categories.filter((cat) => cat.slug !== 'performance-up
 
       <div class="category-filter" id="category-filter">
         {filterCategories.map((cat) => (
-          <a
-            href={cat.slug === 'all' ? '/shop/' : `/shop/?category=${cat.slug}`}
-            class="category-btn"
-            style="text-decoration: none;"
-          >
-            {cat.name}
-          </a>
+          cat.slug === 'performance-upgrades' ? (
+            <a href="/shop/performance-upgrades/" class="category-btn active" style="text-decoration: none;" aria-current="page">
+              {cat.name}
+            </a>
+          ) : (
+            <a
+              href={cat.slug === 'all' ? '/shop/' : `/shop/?category=${cat.slug}`}
+              class="category-btn"
+              style="text-decoration: none;"
+            >
+              {cat.name}
+            </a>
+          )
         ))}
-        <a href="/shop/performance-upgrades/" class="category-btn active" style="text-decoration: none;" aria-current="page">
-          Performance Upgrades
-        </a>
         <a href="/ready-to-ship/" class="category-btn" style="text-decoration: none;">
           Ready to Ship Rifles ({rifles.length}) →
         </a>

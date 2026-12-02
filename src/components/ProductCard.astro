@@ -1,17 +1,19 @@
 ---
-import { categories, type Product } from '../data/products';
+import { categories, productCategories, type Product } from '../data/products';
 
 interface Props {
   product: Product;
 }
 
 const { product } = Astro.props;
+const chips = productCategories(product);
 const categoryName = categories.find((c) => c.slug === product.category)?.name;
 ---
 
 <article
   class="product-card"
   data-category={product.category}
+  data-categories={chips.join(' ')}
   itemscope
   itemtype="https://schema.org/Product"
 >

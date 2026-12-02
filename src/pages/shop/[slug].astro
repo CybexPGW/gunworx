@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { products, categories, type Product } from '../../data/products';
+import { products, categories, productCategories, type Product } from '../../data/products';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 
 export function getStaticPaths() {
@@ -12,7 +12,8 @@ export function getStaticPaths() {
 
 const { product } = Astro.props as { product: Product };
 const categoryName = categories.find(c => c.slug === product.category)?.name || product.category;
-const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
+const chips = productCategories(product);
+const relatedProducts = products.filter(p => p.id !== product.id && productCategories(p).some((c) => chips.includes(c))).slice(0, 3);
 const images = product.images?.length ? product.images : [product.image];
 const brandName = /arken/i.test(product.name)
   ? 'Arken Optics'

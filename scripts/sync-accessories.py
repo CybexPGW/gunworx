@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sync WooCommerce Accessories category into src/data/accessories.json
+Sync WooCommerce shop categories into src/data/accessories.json
 and download/optimize product images into public/images/products/.
 
 Re-run any time inventory changes on WooCommerce:
@@ -19,11 +19,32 @@ from copy_fixes import canonical_slug, fix_copy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = "https://cybexprecisiongunworx.com"
-CATEGORY_SLUG = "accessories"
-PERFORMANCE_SLUG = "performance-upgrades"
-CLEANING_SLUG = "cleaning-maintenance"
 OUT_JSON = ROOT / "src" / "data" / "accessories.json"
 IMG_DIR = ROOT / "public" / "images" / "products"
+
+# Shop chip order. Each entry is the storefront slug plus the WooCommerce
+# slugs and names that belong on that chip. A product in more than one of
+# these categories is listed under each chip.
+SHOP_GROUPS = (
+    ("optics", {"optics", "scopes"}, {"optics", "scopes", "scope"}),
+    (
+        "rests",
+        {"rests", "rests-accessories", "rests-and-accessories"},
+        {"rests", "rests & accessories", "rests and accessories"},
+    ),
+    ("tools", {"tools"}, {"tools"}),
+    (
+        "cleaning-maintenance",
+        {"cleaning", "cleaning-maintenance", "cleaning-and-maintenance"},
+        {"cleaning", "cleaning & maintenance", "cleaning and maintenance"},
+    ),
+    (
+        "performance-upgrades",
+        {"performance", "performance-upgrades", "performance-upgrade"},
+        {"performance", "performance upgrades", "performance upgrade"},
+    ),
+    ("cases", {"cases", "custom-cases", "case"}, {"cases", "custom cases", "custom case"}),
+)
 
 
 def category_slug(cat):
@@ -34,22 +55,10 @@ def category_name(cat):
     return re.sub(r"\s+", " ", (cat.get("name") or "").strip().lower())
 
 
-def is_performance_category(cat):
-    """WooCommerce category slug `performance` (name Performance) or a performance-upgrades slug."""
-    return category_slug(cat) in {PERFORMANCE_SLUG, "performance-upgrade", "performance"} or category_name(cat) in {
-        "performance",
-        "performance upgrade",
-        "performance upgrades",
-    }
-
-
-def is_cleaning_category(cat):
-    """WooCommerce category slug `cleaning` (name Cleaning) or a cleaning-and-maintenance slug."""
-    return category_slug(cat) in {CLEANING_SLUG, "cleaning", "cleaning-and-maintenance"} or category_name(cat) in {
-        "cleaning",
-        "cleaning & maintenance",
-        "cleaning and maintenance",
-    }
+def group_slugs(product):
+    slugs = {category_slug(c) for c in product.get("categories") or []}
+    names = {category_name(c) for c in product.get("categories") or []}
+    return [slug for slug, woo_slugs, woo_names in SHOP_GROUPS if slugs & woo_slugs or names & woo_names]
 
 
 def curl(url, dest=None):
@@ -104,40 +113,20 @@ def download_webp(url, dest: Path):
 
 def main():
     cats = fetch_json(f"{STORE}/api/wc/store/products/categories?per_page=100")
-    cat = next(c for c in cats if c["slug"] == CATEGORY_SLUG)
-    items = fetch_json(f"{STORE}/api/wc/store/products?category={cat['id']}&per_page=100")
-    # Accessories keep their shop groups unless WooCommerce also places them
-    # in Performance or Cleaning. Those categories are included even when a
-    # product is not in Accessories, so later additions sync automatically.
-    performance_ids = set()
-    cleaning_ids = set()
-    seen_ids = {p["id"] for p in items}
-
-    def include_category(matches, bucket):
-        for extra in (c for c in cats if matches(c) and c["id"] != cat["id"]):
-            for product in fetch_json(f"{STORE}/api/wc/store/products?category={extra['id']}&per_page=100"):
-                bucket.add(product["id"])
+    items = []
+    seen_ids = set()
+    matched_cat_ids = set()
+    for _slug, woo_slugs, woo_names in SHOP_GROUPS:
+        for cat in cats:
+            if cat["id"] in matched_cat_ids:
+                continue
+            if category_slug(cat) not in woo_slugs and category_name(cat) not in woo_names:
+                continue
+            matched_cat_ids.add(cat["id"])
+            for product in fetch_json(f"{STORE}/api/wc/store/products?category={cat['id']}&per_page=100"):
                 if product["id"] not in seen_ids:
                     items.append(product)
                     seen_ids.add(product["id"])
-
-    include_category(is_performance_category, performance_ids)
-    include_category(is_cleaning_category, cleaning_ids)
-    for product in items:
-        slugs = {category_slug(c) for c in product.get("categories") or []}
-        names = {category_name(c) for c in product.get("categories") or []}
-        if slugs & {PERFORMANCE_SLUG, "performance-upgrade", "performance"} or names & {
-            "performance",
-            "performance upgrade",
-            "performance upgrades",
-        }:
-            performance_ids.add(product["id"])
-        if slugs & {CLEANING_SLUG, "cleaning", "cleaning-and-maintenance"} or names & {
-            "cleaning",
-            "cleaning & maintenance",
-            "cleaning and maintenance",
-        }:
-            cleaning_ids.add(product["id"])
     IMG_DIR.mkdir(parents=True, exist_ok=True)
 
     manifest_path = IMG_DIR / ".manifest.json"
@@ -186,22 +175,12 @@ def main():
         else:
             summary = " · ".join(bullets[:3]) if bullets else clean_text(p["name"])
 
-        name_lower = p["name"].lower()
-        if p["id"] in performance_ids:
-            subcat = PERFORMANCE_SLUG
-            woo_category = PERFORMANCE_SLUG
-        elif p["id"] in cleaning_ids:
-            subcat = CLEANING_SLUG
-            woo_category = CLEANING_SLUG
-        elif any(k in name_lower for k in ("arken", "nightforce", "scope", "optic", "case")):
-            subcat = "optics-cases"
-            woo_category = "accessories"
-        elif "rest" in name_lower or "top" in name_lower or "superfeet" in name_lower:
-            subcat = "rests-tops"
-            woo_category = "accessories"
-        else:
-            subcat = "tools-parts"
-            woo_category = "accessories"
+        groups = group_slugs(p)
+        if not groups:
+            continue
+        woo_slugs = [category_slug(c) for c in p.get("categories") or [] if category_slug(c)]
+        subcat = groups[0]
+        woo_category = woo_slugs[0] if woo_slugs else subcat
 
         specs = {}
         for i, b in enumerate(bullets, 1):
@@ -224,7 +203,9 @@ def main():
             "image": local_images[0] if local_images else "",
             "images": local_images,
             "category": subcat,
+            "categories": groups,
             "wooCategory": woo_category,
+            "wooCategories": woo_slugs,
             "description": summary,
             "fullDescription": paras,
             "highlights": bullets,

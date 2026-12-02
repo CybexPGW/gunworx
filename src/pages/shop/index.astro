@@ -109,6 +109,7 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
     // Category Filter
     const filterBtns = document.querySelectorAll('.category-btn[data-category]');
     const cards = document.querySelectorAll('.product-card[data-category]');
+    const cardCategories = (card) => (card.dataset.categories || card.dataset.category || '').split(/\s+/).filter(Boolean);
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -116,7 +117,7 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
         btn.classList.add('active');
         const cat = btn.dataset.category;
         cards.forEach(card => {
-          if (cat === 'all' || card.dataset.category === cat) {
+          if (cat === 'all' || cardCategories(card).includes(cat)) {
             card.style.display = '';
           } else {
             card.style.display = 'none';
