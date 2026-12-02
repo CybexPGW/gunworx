@@ -279,17 +279,53 @@ def is_new_build_product(product):
     return bool(category_slugs(product) & NEW_BUILD_SLUGS) or bool(category_names(product) & NEW_BUILD_NAMES)
 
 
+SHOP_SLUGS = {
+    "accessories",
+    "optics",
+    "scopes",
+    "rests",
+    "rests-accessories",
+    "rests-and-accessories",
+    "tools",
+    "cleaning",
+    "cleaning-maintenance",
+    "cleaning-and-maintenance",
+    "performance",
+    "performance-upgrades",
+    "performance-upgrade",
+    "cases",
+    "custom-cases",
+    "case",
+}
+SHOP_NAMES = {
+    "accessories",
+    "optics",
+    "scopes",
+    "scope",
+    "rests",
+    "rests & accessories",
+    "rests and accessories",
+    "tools",
+    "cleaning",
+    "cleaning & maintenance",
+    "cleaning and maintenance",
+    "performance",
+    "performance upgrade",
+    "performance upgrades",
+    "cases",
+    "custom cases",
+    "custom case",
+}
+RIFLE_SLUGS = PREOWNED_SLUGS | NEW_BUILD_SLUGS | {RTS_SLUG}
+
+
 def is_shop_accessory(product):
-    """Accessories and Performance products are shop items, not rifles."""
+    """Shop categories stay out of the rifle list. A rifle category wins if both are set."""
     slugs = category_slugs(product)
+    if slugs & RIFLE_SLUGS:
+        return False
     names = category_names(product)
-    if "accessories" in slugs:
-        return True
-    if slugs & {"performance", "performance-upgrades", "performance-upgrade"}:
-        return True
-    if names & {"performance", "performance upgrade", "performance upgrades"}:
-        return True
-    return False
+    return bool(slugs & SHOP_SLUGS or names & SHOP_NAMES)
 
 
 def main():

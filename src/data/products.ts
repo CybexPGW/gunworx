@@ -14,8 +14,12 @@ export interface Product {
   originalPrice?: number;
   image: string;
   images: string[];
+  /** First matching shop chip, used for the card label and detail breadcrumb. */
   category: string;
+  /** Every shop chip this product belongs to. A product can appear under more than one. */
+  categories?: string[];
   wooCategory: string;
+  wooCategories?: string[];
   slug: string;
   description: string;
   fullDescription: string[];
@@ -28,14 +32,19 @@ export interface Product {
 
 export const categories = [
   { name: 'All', slug: 'all' },
-  { name: 'Optics & Cases', slug: 'optics-cases' },
-  { name: 'Rests & Front Tops', slug: 'rests-tops' },
-  { name: 'Tools & Accessories', slug: 'tools-parts' },
+  { name: 'Optics', slug: 'optics' },
+  { name: 'Rests & Accessories', slug: 'rests' },
+  { name: 'Tools', slug: 'tools' },
   { name: 'Cleaning & Maintenance', slug: 'cleaning-maintenance' },
   { name: 'Performance Upgrades', slug: 'performance-upgrades' },
+  { name: 'Custom Cases', slug: 'cases' },
 ];
 
 export const products: Product[] = data as Product[];
 
-/** Shop items whose WooCommerce category is Performance Upgrades. */
-export const performanceUpgrades = products.filter((p) => p.category === 'performance-upgrades');
+/** Shop chips a product appears under. */
+export const productCategories = (product: Product) =>
+  product.categories?.length ? product.categories : [product.category];
+
+/** Shop items whose WooCommerce category is Performance. */
+export const performanceUpgrades = products.filter((p) => productCategories(p).includes('performance-upgrades'));
