@@ -31,6 +31,7 @@ export const categories = [
   { name: 'Optics & Cases', slug: 'optics-cases' },
   { name: 'Rests & Front Tops', slug: 'rests-tops' },
   { name: 'Tools & Accessories', slug: 'tools-parts' },
+  { name: 'Cleaning & Maintenance', slug: 'cleaning-maintenance' },
   { name: 'Performance Upgrades', slug: 'performance-upgrades' },
 ];
 
