@@ -251,6 +251,8 @@ def code_from_images(image_urls):
 
 PREOWNED_SLUGS = {"pre-owned-firearms", "pre-owned", "certified-pre-owned"}
 PREOWNED_NAMES = {"pre-owned", "pre-owned firearms", "certified pre-owned"}
+NEW_BUILD_SLUGS = {"new-builds", "new-build"}
+NEW_BUILD_NAMES = {"new builds", "new build"}
 RTS_SLUG = "ready-to-ship-firearms"
 
 
@@ -271,6 +273,10 @@ def is_preowned_product(product):
 
 def is_ready_to_ship_product(product):
     return RTS_SLUG in category_slugs(product)
+
+
+def is_new_build_product(product):
+    return bool(category_slugs(product) & NEW_BUILD_SLUGS) or bool(category_names(product) & NEW_BUILD_NAMES)
 
 
 def is_shop_accessory(product):
@@ -395,6 +401,8 @@ def main():
             rifles[-1]["certifiedPreOwned"] = True
         if not listed_ready:
             rifles[-1]["readyToShip"] = False
+        if is_new_build_product(p):
+            rifles[-1]["newBuild"] = True
         print(f"✓ {rifles[-1]['name']} ({code})  ${price:,.2f}  {platform}  {len(images)} img  {len(packages)} pkg", file=sys.stderr)
 
     # Clean up any stale .webp files from removed rifles or old extra images

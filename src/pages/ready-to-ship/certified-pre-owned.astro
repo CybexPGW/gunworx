@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RifleCard from '../../components/RifleCard.astro';
-import { rifles, certifiedPreOwnedRifles, fromPrice } from '../../data/readyToShip';
+import { rifles, certifiedPreOwnedRifles, newBuildRifles, fromPrice } from '../../data/readyToShip';
 
 const sorted = [...certifiedPreOwnedRifles].sort((a, b) => fromPrice(a) - fromPrice(b));
 const count = (p: string) => rifles.filter((r) => r.platform === p).length;
@@ -9,6 +9,7 @@ const filters = [
   { key: 'all', label: 'All Rifles', n: rifles.length, href: '/ready-to-ship/' },
   { key: 'rimfire', label: 'Rimfire', n: count('rimfire'), href: '/ready-to-ship/?type=rimfire' },
   { key: 'centerfire', label: 'Centerfire', n: count('centerfire'), href: '/ready-to-ship/?type=centerfire' },
+  { key: 'new-builds', label: 'New Builds', n: newBuildRifles.length, href: '/ready-to-ship/?type=new-builds' },
 ].filter((f) => f.key === 'all' || f.n > 0);
 const site = 'https://cybexprecisiongunworx.com';
 ---

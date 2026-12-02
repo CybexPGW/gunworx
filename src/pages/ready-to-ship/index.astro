@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import RifleCard from '../../components/RifleCard.astro';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 import NotifyMe from '../../components/NotifyMe.astro';
-import { rifles, certifiedPreOwnedRifles, rifleUrl, fromPrice, RTS_CATEGORY } from '../../data/readyToShip';
+import { rifles, certifiedPreOwnedRifles, newBuildRifles, rifleUrl, fromPrice, RTS_CATEGORY } from '../../data/readyToShip';
 
 const sorted = [...rifles].sort((a, b) => fromPrice(a) - fromPrice(b));
 const count = (p: string) => rifles.filter((r) => r.platform === p).length;
@@ -11,7 +11,8 @@ const filters = [
   { key: 'all', label: 'All Rifles', n: rifles.length },
   { key: 'rimfire', label: 'Rimfire', n: count('rimfire') },
   { key: 'centerfire', label: 'Centerfire', n: count('centerfire') },
-].filter((f) => f.n > 0);
+  { key: 'new-builds', label: 'New Builds', n: newBuildRifles.length },
+].filter((f) => f.key === 'all' || f.n > 0);
 const site = 'https://cybexprecisiongunworx.com';
 ---
 
@@ -99,7 +100,7 @@ const site = 'https://cybexprecisiongunworx.com';
 
       <div class="rts-grid" id="rts-grid">
         {sorted.map((r, i) => (
-          <div class="rts-item" data-platform={r.platform} data-price={fromPrice(r)} data-name={r.name}>
+          <div class="rts-item" data-platform={r.platform} data-new-build={r.newBuild ? 'true' : 'false'} data-price={fromPrice(r)} data-name={r.name}>
             <RifleCard rifle={r} eager={i < 3} />
           </div>
         ))}
@@ -143,7 +144,12 @@ const site = 'https://cybexprecisiongunworx.com';
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
       const f = btn.dataset.filter;
-      items.forEach((el) => { el.hidden = !(f === 'all' || el.dataset.platform === f); });
+      items.forEach((el) => {
+        el.hidden = !(
+          f === 'all' ||
+          (f === 'new-builds' ? el.dataset.newBuild === 'true' : el.dataset.platform === f)
+        );
+      });
     })
   );
 

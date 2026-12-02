@@ -166,7 +166,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-cybex-axiom-6-5",
@@ -335,7 +336,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-prometheus-blackforge-6-5cm",
@@ -518,7 +520,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-bronze-reaper",
@@ -676,7 +679,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-green-reaper-gen-ii-precision-forged-long-range-ready",
@@ -685,11 +689,11 @@
     "code": "CF 02-2",
     "name": "Hammerhead Pro Match .223",
     "slug": "green-reaper-gen-ii-precision-forged-long-range-ready",
-    "price": 5180.0,
+    "price": 4350.0,
     "packages": [
       {
         "label": "Rifle Only",
-        "price": 5180.0
+        "price": 4350.0
       },
       {
         "label": "Rifle + Custom Case",
@@ -839,8 +843,7 @@
         ]
       }
     ],
-    "certifiedPreOwned": true,
-    "readyToShip": false
+    "certifiedPreOwned": true
   },
   {
     "id": "rts-rx-03-2a-prairie-ghost",
@@ -998,7 +1001,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-x-ring-authority-22lr",
@@ -1161,7 +1165,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-prometheus-dominion-6-ppc-benchrest-rifle",
@@ -1342,7 +1347,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-x-shot-precision-valkyrie-22lr",
@@ -1526,7 +1532,8 @@
           }
         ]
       }
-    ]
+    ],
+    "newBuild": true
   },
   {
     "id": "rts-hammerhead-elr-6-5-creedmoor",
@@ -1535,11 +1542,11 @@
     "code": "CF 02-1",
     "name": "Hammerhead ELR 6.5 CM",
     "slug": "hammerhead-elr-6-5-creedmoor",
-    "price": 6398.0,
+    "price": 4599.0,
     "packages": [
       {
         "label": "Rifle Only",
-        "price": 6398.0
+        "price": 4599.0
       },
       {
         "label": "Rifle + Custom Case (no scope)",
@@ -1708,7 +1715,6 @@
         ]
       }
     ],
-    "certifiedPreOwned": true,
-    "readyToShip": false
+    "certifiedPreOwned": true
   }
 ]

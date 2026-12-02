@@ -36,6 +36,8 @@ export interface Rifle {
   readyToShip?: boolean;
   /** True when WooCommerce lists the rifle in Pre-Owned Firearms. The sync sets this. */
   certifiedPreOwned?: boolean;
+  /** True when WooCommerce lists the rifle in New Builds. The sync sets this. */
+  newBuild?: boolean;
   summary: string;
   description: string[];
   specGroups: SpecGroup[];
@@ -54,6 +56,9 @@ export const rifles: Rifle[] = inStockRifles.filter((r) => r.readyToShip !== fal
 
 /** In-stock rifles in the WooCommerce Pre-Owned category. */
 export const certifiedPreOwnedRifles = inStockRifles.filter((r) => r.certifiedPreOwned === true);
+
+/** Ready to Ship rifles WooCommerce also lists as New Builds. */
+export const newBuildRifles = rifles.filter((r) => r.newBuild === true);
 
 export const rifleUrl = (r: Rifle) => `/ready-to-ship/${r.slug}/`;
 
