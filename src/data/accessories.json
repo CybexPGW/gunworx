@@ -792,17 +792,93 @@
     }
   },
   {
-    "id": "wc-32200",
-    "wooId": 32200,
-    "name": "Custom Rifle Case",
-    "slug": "custom-rifle-case",
-    "sku": "Case",
-    "price": 515.0,
-    "image": "/images/products/custom-rifle-case.webp",
+    "id": "wc-32309",
+    "wooId": 32309,
+    "name": "Custom Case – Insert Only",
+    "slug": "custom-case-insert-only",
+    "sku": "Case-Insert",
+    "price": 325.0,
+    "image": "/images/products/custom-case-insert-only.webp",
     "images": [
-      "/images/products/custom-rifle-case.webp",
-      "/images/products/custom-rifle-case-2.webp",
-      "/images/products/custom-rifle-case-3.webp"
+      "/images/products/custom-case-insert-only.webp"
+    ],
+    "category": "cases",
+    "categories": [
+      "cases"
+    ],
+    "wooCategory": "cases",
+    "wooCategories": [
+      "cases"
+    ],
+    "description": "Custom Cut Rifle Case – Insert Only (for Long Scope)",
+    "fullDescription": [
+      "Custom Cut Rifle Case – Insert Only (for Long Scope)",
+      "Foam cut to hold:"
+    ],
+    "highlights": [
+      "Rifle",
+      "Bolt",
+      "Ammo (box or mag)",
+      "Cleaning Rod"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Feature 1": "Rifle",
+      "Feature 2": "Bolt",
+      "Feature 3": "Ammo (box or mag)",
+      "Feature 4": "Cleaning Rod"
+    }
+  },
+  {
+    "id": "wc-32300",
+    "wooId": 32300,
+    "name": "Standard Case – Short Scope",
+    "slug": "standard-case-short-scope",
+    "sku": "Case-04-1",
+    "price": 520.0,
+    "image": "/images/products/standard-case-short-scope.webp",
+    "images": [
+      "/images/products/standard-case-short-scope.webp"
+    ],
+    "category": "cases",
+    "categories": [
+      "cases"
+    ],
+    "wooCategory": "cases",
+    "wooCategories": [
+      "cases"
+    ],
+    "description": "Custom Cut Rifle Case – Short Scope · Rifle · Bolt · Ammo (box or mag)",
+    "fullDescription": [
+      "Custom Cut Rifle Case – Short Scope",
+      "Foam cut to hold:"
+    ],
+    "highlights": [
+      "Rifle",
+      "Bolt",
+      "Ammo (box or mag)",
+      "Cleaning Rod"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Feature 1": "Rifle",
+      "Feature 2": "Bolt",
+      "Feature 3": "Ammo (box or mag)",
+      "Feature 4": "Cleaning Rod"
+    }
+  },
+  {
+    "id": "wc-32298",
+    "wooId": 32298,
+    "name": "Standard Case – Long Scope",
+    "slug": "standard-case-long-scope",
+    "sku": "Case-04-2",
+    "price": 520.0,
+    "image": "/images/products/standard-case-long-scope.webp",
+    "images": [
+      "/images/products/standard-case-long-scope.webp"
     ],
     "category": "cases",
     "categories": [
@@ -814,6 +890,45 @@
     ],
     "description": "Foam cut to hold — Rifle, Bolt, Ammo (box or mag), Cleaning Rod",
     "fullDescription": [
+      "Foam cut to hold:"
+    ],
+    "highlights": [
+      "Rifle",
+      "Bolt",
+      "Ammo (box or mag)",
+      "Cleaning Rod"
+    ],
+    "inStock": true,
+    "featured": true,
+    "specs": {
+      "Feature 1": "Rifle",
+      "Feature 2": "Bolt",
+      "Feature 3": "Ammo (box or mag)",
+      "Feature 4": "Cleaning Rod"
+    }
+  },
+  {
+    "id": "wc-32293",
+    "wooId": 32293,
+    "name": "Pellecan 1720",
+    "slug": "no-title",
+    "sku": "Case-1720",
+    "price": 520.0,
+    "image": "/images/products/no-title.webp",
+    "images": [
+      "/images/products/no-title.webp"
+    ],
+    "category": "cases",
+    "categories": [
+      "cases"
+    ],
+    "wooCategory": "cases",
+    "wooCategories": [
+      "cases"
+    ],
+    "description": "Custom Cut Rifle Case – Fits HammerHead ELR 6.5CM",
+    "fullDescription": [
+      "Custom Cut Rifle Case – Fits HammerHead ELR 6.5CM",
       "Foam cut to hold:"
     ],
     "highlights": [
