@@ -16,6 +16,11 @@ export interface CustomerReview {
 // Never include email addresses, order numbers, or other private customer data.
 export const reviews: CustomerReview[] = [
   {
+    name: 'Wayne W.',
+    text: "Morning J, I have the scope centered up real good and shot just 20 or so rounds this morning. Even in the wind it shot really good, that one piece rest is great. I'm looking forward to the N50 shoots this spring. I will see if I can come shoot in a few weeks. Thanks Wayne W.",
+    date: '2026-12-03',
+  },
+  {
     name: 'Nick K',
     title: 'Match results',
     text: "The rifle I bought from you scored a 2300, 2400, 2450, and 3 2200's at yesterday's match. I told one of the shooters looking to upgrade you had ready to ship rifles, so hopefully he will be contacting you!",
