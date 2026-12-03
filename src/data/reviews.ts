@@ -17,7 +17,7 @@ export interface CustomerReview {
 export const reviews: CustomerReview[] = [
   {
     name: 'Wayne W.',
-    text: "Morning J, I have the scope centered up real good and shot just 20 or so rounds this morning. Even in the wind it shot really good, that one piece rest is great. I'm looking forward to the N50 shoots this spring. I will see if I can come shoot in a few weeks. Thanks Wayne W.",
+    text: "Morning J, I have the scope centered up real good and shot just 20 or so rounds this morning. Even in the wind it shot really good, that one piece rest is great. I'm looking forward to the N50 shoots this spring. I will see if I can come shoot in a few weeks.",
     date: '2026-12-03',
   },
   {
