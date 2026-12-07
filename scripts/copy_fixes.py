@@ -55,8 +55,9 @@ _CASE_LINK = "See Accessories for Scope and Custom Case"
 _OLD_CASE_LINK = re.compile(r"see accessories for custom case", re.I)
 
 
-# WooCommerce descriptions still use another rifle's name. Applied by slug so a
-# later catalog sync does not put the wrong name back. Specs are left alone.
+# WooCommerce descriptions still use another rifle's name, and the Bronze
+# Prometheus description says "MDT ACC Elite" while its spec list says Elite ACC.
+# Applied by slug so a later catalog sync does not put the old wording back.
 _NAME_OVERRIDES = {
     "bronze-meridian-6-5cm": (
         ("the Cybex Axiom 6.5", "the Bronze Meridian 6.5CM"),
@@ -65,6 +66,7 @@ _NAME_OVERRIDES = {
     "prometheus-blackforge-6-5cm": (
         ("The Prometheus BlackForge 6.5", "The Bronze Prometheus 6.5CM"),
         ("the BlackForge", "the Bronze Prometheus 6.5CM"),
+        ("MDT ACC Elite", "MDT Elite ACC"),
     ),
 }
 
