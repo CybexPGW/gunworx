@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 interface Props { post: Post; posts: Post[] }
 const { post, posts } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, heroImage, heroAlt, category, pubDate, updatedDate, author, tags } = post.data;
+const { title, description, heroImage, heroAlt, category, pubDate, updatedDate, author, tags, faq = [] } = post.data;
 
 const minutes = readingTime(post.body);
 const toc = headings.filter((h) => h.depth === 2);
@@ -62,6 +62,16 @@ const related = [
           { '@type': 'ListItem', position: 3, name: title, item: url },
         ],
       },
+      ...(faq.length
+        ? [{
+            '@type': 'FAQPage',
+            mainEntity: faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          }]
+        : []),
     ],
   })} />
 
