@@ -55,6 +55,29 @@ _CASE_LINK = "See Accessories for Scope and Custom Case"
 _OLD_CASE_LINK = re.compile(r"see accessories for custom case", re.I)
 
 
+# WooCommerce descriptions still use another rifle's name. Applied by slug so a
+# later catalog sync does not put the wrong name back. Specs are left alone.
+_NAME_OVERRIDES = {
+    "bronze-meridian-6-5cm": (
+        ("the Cybex Axiom 6.5", "the Bronze Meridian 6.5CM"),
+        ("the Axiom features", "the Bronze Meridian 6.5CM features"),
+    ),
+    "prometheus-blackforge-6-5cm": (
+        ("The Prometheus BlackForge 6.5", "The Bronze Prometheus 6.5CM"),
+        ("the BlackForge", "the Bronze Prometheus 6.5CM"),
+    ),
+}
+
+
+def apply_product_names(slug, text):
+    """Replace a mismatched product name in body copy for one storefront slug."""
+    if not isinstance(text, str) or not text:
+        return text
+    for old, new in _NAME_OVERRIDES.get(slug, ()):
+        text = text.replace(old, new)
+    return text
+
+
 def canonical_slug(slug):
     """Map a WooCommerce product slug to the storefront slug.
 
