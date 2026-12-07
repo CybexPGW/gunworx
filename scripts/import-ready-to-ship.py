@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from copy_fixes import apply_storefront_specs, canonical_slug, fix_copy  # noqa: E402
+from copy_fixes import apply_product_names, apply_storefront_specs, canonical_slug, fix_copy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = "https://cybexprecisiongunworx.com"
@@ -408,7 +408,7 @@ def main():
         platform = "rimfire" if re.search(r"22\s?LR|\.22(?!\d)|-22\b|rimfire", caliber + " " + p["name"], re.I) else "centerfire"
         usage = next((g["items"][0]["value"] for g in groups if g["title"].lower().startswith("primary usage")), "")
 
-        desc_paras = paragraphs(p["description"])
+        desc_paras = [apply_product_names(slug, para) for para in paragraphs(p["description"])]
         rifles.append({
             "id": f"rts-{slug}",
             "wooId": p["id"],
