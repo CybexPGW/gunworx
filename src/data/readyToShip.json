@@ -9,6 +9,7 @@
     "price": 3888.0,
     "packages": [],
     "inStock": true,
+    "backordered": false,
     "platform": "centerfire",
     "caliber": "6.5 Creedmoor",
     "usage": "PRS/ELR/Most Centerfire Competitions",
@@ -179,6 +180,7 @@
     "price": 3888.0,
     "packages": [],
     "inStock": true,
+    "backordered": false,
     "platform": "centerfire",
     "caliber": "6.5 Creedmoor",
     "usage": "PRS/ELR/Most Centerfire Competitions",
@@ -362,6 +364,7 @@
       }
     ],
     "inStock": true,
+    "backordered": false,
     "platform": "centerfire",
     "caliber": "6.5 Creedmoor",
     "usage": "PRS/ELR/Most Centerfire Competitions",
@@ -546,6 +549,7 @@
       }
     ],
     "inStock": true,
+    "backordered": false,
     "platform": "rimfire",
     "caliber": "22LR",
     "usage": "",
@@ -705,6 +709,7 @@
       }
     ],
     "inStock": true,
+    "backordered": false,
     "platform": "centerfire",
     "caliber": ".223 REM Bolt Action",
     "usage": "",
@@ -868,6 +873,7 @@
       }
     ],
     "inStock": true,
+    "backordered": false,
     "platform": "rimfire",
     "caliber": "22LR",
     "usage": "",
@@ -1014,6 +1020,7 @@
     "price": 4534.0,
     "packages": [],
     "inStock": true,
+    "backordered": false,
     "platform": "rimfire",
     "caliber": "22LR",
     "usage": "Benchrest",
@@ -1187,6 +1194,7 @@
       }
     ],
     "inStock": true,
+    "backordered": false,
     "platform": "centerfire",
     "caliber": "6mm PPC",
     "usage": "Benchrest",
@@ -1360,6 +1368,7 @@
     "price": 4699.0,
     "packages": [],
     "inStock": true,
+    "backordered": false,
     "platform": "rimfire",
     "caliber": "22LR",
     "usage": "",
@@ -1558,6 +1567,7 @@
       }
     ],
     "inStock": true,
+    "backordered": false,
     "platform": "centerfire",
     "caliber": "6.5 Creedmoor",
     "usage": "",

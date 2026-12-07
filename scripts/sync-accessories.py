@@ -210,6 +210,7 @@ def main():
             "fullDescription": paras,
             "highlights": bullets,
             "inStock": bool(p.get("is_in_stock", True)),
+            "backordered": bool(p.get("is_on_backorder") is True or (p.get("stock_status") or "").lower() == "onbackorder"),
             "featured": price >= 60,
             "specs": specs,
         })

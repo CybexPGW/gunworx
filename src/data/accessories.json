@@ -28,6 +28,7 @@
       "No Rings"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Model": "EP 5 – FFP Gen II",
@@ -66,6 +67,7 @@
       "No Rings"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Model": "EP 5 – FFP Gen II",
@@ -106,6 +108,7 @@
       "No Rings"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Model": "Benchrest – SFP",
@@ -146,6 +149,7 @@
       "No Rings"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Model": "ATACR – FFP",
@@ -183,6 +187,7 @@
       "Anodized Aluminum – Black or Silver"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": false,
     "specs": {
       "Feature 1": "Use with PQP Superfeet",
@@ -226,6 +231,7 @@
       "Can be easily changed to accommodate both Left Handed and Right Handed Adjustments"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Aluminum Rear Rest",
@@ -274,6 +280,7 @@
       "Weighs 34lbs without the Front Top, Carry Handle, and Superfeet Holder"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Weighs in at 34lbs",
@@ -321,6 +328,7 @@
       "Fits 2″x4″ Adapter Plate"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Soft Fabric contact to forearm of stock",
@@ -363,6 +371,7 @@
       "Provides stable surface for your rifle"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Delrin contact to forearm of stock",
@@ -401,6 +410,7 @@
       "Anodized Aluminum – Black or Silver"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": false,
     "specs": {
       "Feature 1": "Use with PQP Superfeet",
@@ -437,6 +447,7 @@
       "Rest sold separately"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": false,
     "specs": {
       "Feature 1": "Handle to attach to your rest",
@@ -473,6 +484,7 @@
       "Requires 9/16 Wrench and Barrel Vise (Sold Separately)"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Tool to aid in removing action from barrel",
@@ -509,6 +521,7 @@
       "Firing Pin Spring Compression tool for 2500X/Trident"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Bolt Dis-Assembly Tool for 2500X/Trident",
@@ -542,6 +555,7 @@
       "Works with PQP, HoleShot, Harrell, and JNL Tuners"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": false,
     "specs": {
       "Feature 1": "Aluminum Tuner Cleaner",
@@ -577,6 +591,7 @@
       "Clear View of Breech"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": false,
     "specs": {
       "Feature 1": "Small for .187″ Dia Rod",
@@ -616,6 +631,7 @@
       "Available with pro curved trigger lever"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Pull weight range of <4 oz": "32 oz",
@@ -658,6 +674,7 @@
       "Gunsmith fitting recommended"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Pull weight": "30 to 800 g, adjustable",
@@ -697,6 +714,7 @@
       "Sliding Weight – 4.0 oz"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Tube Length": "6″",
@@ -737,6 +755,7 @@
       "Sliding Weight – 4.0 oz"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Tube Length": "8″",
@@ -779,6 +798,7 @@
       "Works Best on barrel diameter of .850″-.950″"
     ],
     "inStock": true,
+    "backordered": true,
     "featured": true,
     "specs": {
       "Feature 1": "Aluminum Body",
@@ -822,6 +842,7 @@
       "Cleaning Rod"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Rifle",
@@ -861,6 +882,7 @@
       "Cleaning Rod"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Rifle",
@@ -899,6 +921,7 @@
       "Cleaning Rod"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Rifle",
@@ -938,6 +961,7 @@
       "Cleaning Rod"
     ],
     "inStock": true,
+    "backordered": false,
     "featured": true,
     "specs": {
       "Feature 1": "Rifle",

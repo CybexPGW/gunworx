@@ -1,0 +1,58 @@
+---
+interface Props {
+  name: string;
+  url: string;
+}
+
+const { name, url } = Astro.props;
+---
+
+<div class="backorder">
+  <p class="backorder-label">Backordered</p>
+  <button
+    type="button"
+    class="backorder-notify"
+    data-backorder-notify
+    data-product-name={name}
+    data-product-url={url}
+  >
+    Notify me when back in stock
+  </button>
+</div>
+
+<style>
+  .backorder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .backorder-label {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f0b429;
+  }
+  .backorder-notify {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cpg-pure-white);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .backorder-notify:hover,
+  .backorder-notify:focus-visible {
+    color: var(--cpg-accent);
+  }
+</style>

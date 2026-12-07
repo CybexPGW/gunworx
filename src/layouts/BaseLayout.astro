@@ -1,5 +1,6 @@
 ---
 import AgeGate from '../components/AgeGate.astro';
+import BackorderModal from '../components/BackorderModal.astro';
 import CartDrawer from '../components/CartDrawer.astro';
 import { shop, shopAddressLine, shopMapsUrl } from '../data/business';
 import { prop65Text } from '../data/compliance';
@@ -1613,6 +1614,7 @@ const ogImageType = ogImageUrl.endsWith('.png')
   <!-- WooCommerce Headless Cart Drawer & Age Verification -->
   <CartDrawer />
   <AgeGate />
+  <BackorderModal />
 
   <!-- Mobile Menu & Scroll -->
   <script is:inline>

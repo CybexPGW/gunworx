@@ -26,6 +26,8 @@ export interface Product {
   highlights: string[];
   sku: string;
   inStock: boolean;
+  /** True when WooCommerce stock status is on backorder. */
+  backordered?: boolean;
   featured?: boolean;
   specs?: Record<string, string>;
 }
