@@ -47,80 +47,6 @@ function resolveRedirect(url) {
   return changed ? target.toString() : null;
 }
 
-const FORMSPREE_URL = 'https://formspree.io/f/maeerwpn';
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PRODUCT_PATH_PATTERN = /^\/(?:shop|ready-to-ship)\/[a-z0-9][a-z0-9-]*\/$/;
-
-function jsonResponse(body, status) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' },
-  });
-}
-
-function productPath(value) {
-  const path = String(value || '').trim();
-  if (!PRODUCT_PATH_PATTERN.test(path)) return '';
-  return path;
-}
-
-/**
- * Email a back-in-stock request through the same Formspree form the contact,
- * review, checkout, and rifle-alert forms already use. That form delivers to
- * Info@CybexInc.com. The customer email is the reply-to address.
- */
-async function handleBackInStock(request) {
-  if (request.method !== 'POST') return jsonResponse({ message: 'Method not allowed' }, 405);
-
-  let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return jsonResponse({ message: 'Invalid request' }, 400);
-  }
-
-  const honeypot = String(payload.company || payload._gotcha || '').trim();
-  if (honeypot) return jsonResponse({ ok: true }, 200);
-
-  const email = String(payload.email || '').trim();
-  const productName = String(payload.productName || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 200);
-  const path = productPath(payload.productUrl);
-  if (!EMAIL_PATTERN.test(email) || email.length > 254 || !productName || !path) {
-    return jsonResponse({ message: 'Enter a valid email address.' }, 400);
-  }
-
-  const productUrl = new URL(path, request.url).href;
-  const timestamp = new Date().toISOString();
-  const message = [
-    `Customer email: ${email}`,
-    `Product: ${productName}`,
-    `Product URL: ${productUrl}`,
-    `Requested at: ${timestamp}`,
-  ].join('\n');
-
-  const body = new FormData();
-  body.set('_subject', `Back-in-stock request: ${productName}`);
-  body.set('_replyto', email);
-  body.set('Recipient', 'Info@CybexInc.com');
-  body.set('Form', 'Back in stock');
-  body.set('email', email);
-  body.set('Product', productName);
-  body.set('Product URL', productUrl);
-  body.set('Requested at', timestamp);
-  body.set('message', message);
-  body.set('_gotcha', '');
-
-  const upstream = await fetch(FORMSPREE_URL, {
-    method: 'POST',
-    body,
-    headers: { Accept: 'application/json' },
-  });
-  if (!upstream.ok) {
-    return jsonResponse({ message: 'Unable to send your request. Please email Info@CybexInc.com.' }, 502);
-  }
-  return jsonResponse({ ok: true }, 200);
-}
-
 function redirectResponse(location) {
   return new Response(null, {
     status: 301,
@@ -136,8 +62,6 @@ export default {
     const url = new URL(request.url);
     const redirectTo = resolveRedirect(url);
     if (redirectTo) return redirectResponse(redirectTo);
-
-    if (url.pathname === '/api/back-in-stock') return handleBackInStock(request);
 
     const backendOrigin = (env.WC_BACKEND_URL || 'https://cybexprecisiongunworx.com').replace(/\/+$/, '');
 

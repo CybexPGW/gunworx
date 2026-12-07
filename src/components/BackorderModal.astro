@@ -9,8 +9,13 @@
     <p class="backorder-modal-kicker">Backordered</p>
     <h2 id="backorder-modal-title">Notify me when back in stock</h2>
     <p class="backorder-modal-product" id="backorder-modal-product"></p>
-    <form id="backorder-form" class="contact-form" novalidate>
-      <input type="text" name="company" class="backorder-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <form id="backorder-form" class="contact-form" action="https://formspree.io/f/maeerwpn" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="backorder-subject" />
+      <input type="hidden" name="_replyto" id="backorder-replyto" />
+      <input type="hidden" name="Product" id="backorder-product-field" />
+      <input type="hidden" name="Product URL" id="backorder-url-field" />
+      <input type="hidden" name="message" id="backorder-message" />
+      <input type="text" name="_gotcha" class="backorder-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="form-group">
         <label for="backorder-email">Email</label>
         <input id="backorder-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" />
@@ -99,6 +104,11 @@
     if (!modal || !form || !emailInput || !productEl || !successEl || !errorEl || !submitBtn) return;
 
     const dialog = modal.querySelector('[role="dialog"]');
+    const subjectInput = document.getElementById('backorder-subject');
+    const replyToInput = document.getElementById('backorder-replyto');
+    const productField = document.getElementById('backorder-product-field');
+    const urlField = document.getElementById('backorder-url-field');
+    const messageField = document.getElementById('backorder-message');
     let opener = null;
     let productName = '';
     let productUrl = '';
@@ -111,7 +121,8 @@
     function openModal(button) {
       opener = button;
       productName = button.getAttribute('data-product-name') || '';
-      productUrl = button.getAttribute('data-product-url') || '';
+      const path = button.getAttribute('data-product-url') || '';
+      productUrl = new URL(path, window.location.origin).href;
       productEl.textContent = productName;
       successEl.textContent = '';
       errorEl.textContent = '';
@@ -166,6 +177,7 @@
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (submitBtn.disabled) return;
       successEl.textContent = '';
       errorEl.textContent = '';
       const email = emailInput.value.trim();
@@ -174,32 +186,46 @@
         emailInput.focus();
         return;
       }
-      const honeypot = form.querySelector('[name="company"]');
+      const safeName = productName.replace(/[\r\n]+/g, ' ').trim();
+      subjectInput.value = 'Back-in-stock request: ' + safeName;
+      replyToInput.value = email;
+      productField.value = safeName;
+      urlField.value = productUrl;
+      messageField.value = [
+        'Customer email: ' + email,
+        'Product: ' + safeName,
+        'Product URL: ' + productUrl,
+        'Requested at: ' + new Date().toISOString(),
+      ].join('\n');
+      const origLabel = submitBtn.textContent;
       submitBtn.disabled = true;
-      const original = submitBtn.textContent;
       submitBtn.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 20000);
       try {
-        const res = await fetch('/api/back-in-stock', {
+        const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            email,
-            productName,
-            productUrl,
-            company: honeypot ? honeypot.value : '',
-          }),
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.message || 'Request failed');
+        if (!res.ok) {
+          const msg = (data && data.errors && data.errors.map((err) => err.message).join(', ')) || 'Submission failed. Please try again.';
+          throw new Error(msg);
+        }
         form.reset();
         successEl.textContent = 'Thank you. We’ll email you when this item is back in stock.';
         successEl.focus();
       } catch (err) {
-        errorEl.textContent = 'We could not send your request. Please try again, or email Info@CybexInc.com.';
+        errorEl.textContent = (err && err.name !== 'AbortError' && err.message) || 'We could not confirm your submission. Please try again, email Info@CybexInc.com, or call (419) 740-0456.';
         errorEl.focus();
       } finally {
+        window.clearTimeout(timer);
         submitBtn.disabled = false;
-        submitBtn.textContent = original;
+        submitBtn.textContent = origLabel;
+        form.removeAttribute('aria-busy');
       }
     });
   })();
