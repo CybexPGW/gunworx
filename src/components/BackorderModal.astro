@@ -1,0 +1,206 @@
+---
+---
+
+<div id="backorder-modal" class="backorder-modal" hidden>
+  <div class="backorder-modal-card" role="dialog" aria-modal="true" aria-labelledby="backorder-modal-title">
+    <button type="button" class="backorder-modal-close" data-backorder-close aria-label="Close">
+      <span aria-hidden="true">×</span>
+    </button>
+    <p class="backorder-modal-kicker">Backordered</p>
+    <h2 id="backorder-modal-title">Notify me when back in stock</h2>
+    <p class="backorder-modal-product" id="backorder-modal-product"></p>
+    <form id="backorder-form" class="contact-form" novalidate>
+      <input type="text" name="company" class="backorder-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="form-group">
+        <label for="backorder-email">Email</label>
+        <input id="backorder-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" />
+      </div>
+      <button type="submit" class="btn btn-primary" id="backorder-submit">Notify me</button>
+      <p id="backorder-success" class="backorder-status is-success" role="status" aria-live="polite" tabindex="-1"></p>
+      <p id="backorder-error" class="backorder-status is-error" role="alert" tabindex="-1"></p>
+    </form>
+  </div>
+</div>
+
+<style>
+  .backorder-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(5, 5, 5, 0.82);
+  }
+  .backorder-modal[hidden] { display: none; }
+  .backorder-modal-card {
+    position: relative;
+    width: min(100%, 440px);
+    padding: 28px 24px 24px;
+    background: var(--cpg-charcoal, #1a1a1a);
+    border: 1px solid var(--cpg-steel, #3a3a3a);
+    border-top: 3px solid var(--cpg-accent, #c8102e);
+    border-radius: var(--radius-md, 8px);
+  }
+  .backorder-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cpg-pure-white, #fff);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .backorder-modal-kicker {
+    margin: 0 0 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f0b429;
+  }
+  .backorder-modal-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+  }
+  .backorder-modal-product {
+    margin: 0 0 18px;
+    color: var(--cpg-light, #ccc);
+  }
+  .backorder-honey {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    width: 0;
+    opacity: 0;
+  }
+  .backorder-modal .btn { width: 100%; justify-content: center; }
+  .backorder-status { margin: 12px 0 0; font-size: 0.92rem; }
+  .backorder-status:empty { display: none; }
+  .backorder-status.is-success { color: #3ddc84; }
+  .backorder-status.is-error { color: #ff8a9a; }
+</style>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('backorder-modal');
+    const form = document.getElementById('backorder-form');
+    const emailInput = document.getElementById('backorder-email');
+    const productEl = document.getElementById('backorder-modal-product');
+    const successEl = document.getElementById('backorder-success');
+    const errorEl = document.getElementById('backorder-error');
+    const submitBtn = document.getElementById('backorder-submit');
+    if (!modal || !form || !emailInput || !productEl || !successEl || !errorEl || !submitBtn) return;
+
+    const dialog = modal.querySelector('[role="dialog"]');
+    let opener = null;
+    let productName = '';
+    let productUrl = '';
+
+    function focusables() {
+      return Array.from(dialog.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])'))
+        .filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null && !el.classList.contains('backorder-honey'));
+    }
+
+    function openModal(button) {
+      opener = button;
+      productName = button.getAttribute('data-product-name') || '';
+      productUrl = button.getAttribute('data-product-url') || '';
+      productEl.textContent = productName;
+      successEl.textContent = '';
+      errorEl.textContent = '';
+      form.reset();
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      emailInput.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (opener && typeof opener.focus === 'function') opener.focus();
+      opener = null;
+    }
+
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-backorder-notify]');
+      if (button) {
+        event.preventDefault();
+        openModal(button);
+        return;
+      }
+      if (event.target.closest('[data-backorder-close]')) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (modal.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      successEl.textContent = '';
+      errorEl.textContent = '';
+      const email = emailInput.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Enter an email address we can use to contact you.';
+        emailInput.focus();
+        return;
+      }
+      const honeypot = form.querySelector('[name="company"]');
+      submitBtn.disabled = true;
+      const original = submitBtn.textContent;
+      submitBtn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/back-in-stock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email,
+            productName,
+            productUrl,
+            company: honeypot ? honeypot.value : '',
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || 'Request failed');
+        form.reset();
+        successEl.textContent = 'Thank you. We’ll email you when this item is back in stock.';
+        successEl.focus();
+      } catch (err) {
+        errorEl.textContent = 'We could not send your request. Please try again, or email Info@CybexInc.com.';
+        errorEl.focus();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = original;
+      }
+    });
+  })();
+</script>

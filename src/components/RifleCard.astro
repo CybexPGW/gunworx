@@ -1,5 +1,6 @@
 ---
 import { type Rifle, rifleUrl, formatPrice, fromPrice, keyComponents } from '../data/readyToShip';
+import BackorderNote from './BackorderNote.astro';
 
 interface Props { rifle: Rifle; eager?: boolean }
 const { rifle, eager = false } = Astro.props;
@@ -18,7 +19,7 @@ const mediaBg = rifle.imageBgs?.[0] ?? '#ffffff';
       width="1600"
       height="900"
     />
-    <span class="rifle-badge"><span class="rifle-badge-dot"></span>In Stock · Ships Now</span>
+    <span class="rifle-badge"><span class="rifle-badge-dot"></span>{rifle.backordered ? 'Backordered' : 'In Stock · Ships Now'}</span>
     {rifle.scopedInPhoto && <span class="rifle-scope-note">Scope not Included in price of gun</span>}
     {rifle.code && <span class="rifle-code">{rifle.code}</span>}
   </a>
@@ -36,6 +37,7 @@ const mediaBg = rifle.imageBgs?.[0] ?? '#ffffff';
       </div>
       <a href={url} class="btn-add-cart">View Rifle →</a>
     </div>
+    {rifle.backordered && <BackorderNote name={rifle.name} url={url} />}
   </div>
 </article>
 

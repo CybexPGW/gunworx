@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { products, categories, productCategories, type Product } from '../../data/products';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
+import BackorderNote from '../../components/BackorderNote.astro';
 
 export function getStaticPaths() {
   return products.map((product) => ({
@@ -58,7 +59,7 @@ const brandName = /arken/i.test(product.name)
           "price": product.price,
           "priceCurrency": "USD",
           "itemCondition": "https://schema.org/NewCondition",
-          "availability": product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          "availability": product.backordered ? "https://schema.org/BackOrder" : product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
           "seller": {
             "@id": "https://cybexprecisiongunworx.com/#business"
           }
@@ -121,6 +122,7 @@ const brandName = /arken/i.test(product.name)
           <span class="product-category" style="margin-bottom: var(--space-sm);">{categoryName}</span>
           <h1>{product.name}</h1>
           <div class="product-detail-price">${product.price.toFixed(2)}</div>
+          {product.backordered && <BackorderNote name={product.name} url={`/shop/${product.slug}/`} />}
 
           {product.fullDescription && product.fullDescription.length > 0 ? (
             product.fullDescription.map((para) => (
@@ -182,6 +184,7 @@ const brandName = /arken/i.test(product.name)
                     <div class="product-price">${rp.price.toFixed(2)}</div>
                     <a href={`/shop/${rp.slug}/`} class="btn-add-cart">View →</a>
                   </div>
+                  {rp.backordered && <BackorderNote name={rp.name} url={`/shop/${rp.slug}/`} />}
                 </div>
               </article>
             ))}

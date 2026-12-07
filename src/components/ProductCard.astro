@@ -1,5 +1,6 @@
 ---
 import { categories, productCategories, type Product } from '../data/products';
+import BackorderNote from './BackorderNote.astro';
 
 interface Props {
   product: Product;
@@ -39,7 +40,7 @@ const categoryName = categories.find((c) => c.slug === product.category)?.name;
           ${product.price.toFixed(2)}
         </span>
         <meta itemprop="priceCurrency" content="USD" />
-        <meta itemprop="availability" content={product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"} />
+        <meta itemprop="availability" content={product.backordered ? "https://schema.org/BackOrder" : product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"} />
       </div>
       {product.inStock && (
         <button
@@ -55,5 +56,6 @@ const categoryName = categories.find((c) => c.slug === product.category)?.name;
         </button>
       )}
     </div>
+    {product.backordered && <BackorderNote name={product.name} url={`/shop/${product.slug}/`} />}
   </div>
 </article>

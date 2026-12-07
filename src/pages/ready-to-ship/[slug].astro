@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import RifleCard from '../../components/RifleCard.astro';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 import NotifyMe from '../../components/NotifyMe.astro';
+import BackorderNote from '../../components/BackorderNote.astro';
 import {
   catalogRifles, rifleUrl, formatPrice, fromPrice, RTS_CATEGORY, type Rifle,
 } from '../../data/readyToShip';
@@ -116,7 +117,7 @@ const productOffers =
       <div class="rd-gallery">
         <div class="rd-main" id="rd-main" style={`background: ${mainBg};`} data-bg={mainBg}>
           <img id="rd-main-img" src={rifle.images[0]} alt={`${rifle.name} – view 1`} width="1600" height="900" fetchpriority="high" />
-          <span class="rd-badge"><span class="rd-dot"></span>In Stock · Ready to Ship</span>
+          <span class="rd-badge"><span class="rd-dot"></span>{rifle.backordered ? 'Backordered' : 'In Stock · Ready to Ship'}</span>
           {rifle.scopedInPhoto && <span class="rd-scope-note">Scope not Included in price of gun</span>}
           <button type="button" class="rd-zoom-btn" id="rd-zoom-btn" aria-label="Enlarge rifle photo">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -197,6 +198,7 @@ const productOffers =
             <div class="rd-price" id="rd-price" aria-live="polite">{formatPrice(base)}</div>
             <span class="rd-price-note">Ships to your FFL</span>
           </div>
+          {rifle.backordered && <BackorderNote name={rifle.name} url={url} />}
 
           {hasPackages && (
             <fieldset class="rd-packages">
@@ -242,7 +244,7 @@ const productOffers =
           <ul class="rd-assure">
             <li>Test-fired with match-grade ammo, then cleaned before shipping</li>
             <li>Scoped rifles zeroed at {rifle.platform === 'rimfire' ? '50 yd' : '100 yd'} with match-grade ammo</li>
-            <li>In stock — ships to your FFL dealer, no build queue</li>
+            <li>{rifle.backordered ? 'Backordered — we will email you when it is back in stock' : 'In stock — ships to your FFL dealer, no build queue'}</li>
           </ul>
 
           <ComplianceNotice category={RTS_CATEGORY} />

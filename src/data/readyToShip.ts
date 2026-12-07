@@ -23,6 +23,8 @@ export interface Rifle {
   /** Optional package choices; empty = single price. */
   packages: Package[];
   inStock: boolean;
+  /** True when WooCommerce stock status is on backorder. */
+  backordered?: boolean;
   platform: 'rimfire' | 'centerfire';
   caliber: string;
   usage: string;

@@ -419,6 +419,7 @@ def main():
             "price": price,
             "packages": packages,
             "inStock": bool(p["is_in_stock"]),
+            "backordered": bool(p.get("is_on_backorder") is True or (p.get("stock_status") or "").lower() == "onbackorder"),
             "platform": platform,
             "caliber": caliber,
             "usage": usage,
