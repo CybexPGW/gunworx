@@ -22,6 +22,8 @@ const blog = defineCollection({
     rifles: z.enum(['rimfire', 'centerfire', 'all', 'none']).default('all'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    /** Visible FAQ, also emitted as FAQPage JSON-LD. Omit on posts that have no FAQ. */
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
 
