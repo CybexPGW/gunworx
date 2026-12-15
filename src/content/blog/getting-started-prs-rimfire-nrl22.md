@@ -123,7 +123,7 @@ If you plan to shoot a budget division, check the rifle and scope against that d
 
 You'll hold over for elevation and wind constantly. An FFP scope keeps the reticle subtensions accurate at every magnification. A MIL reticle with matching MIL turrets is the most common setup and makes it easy to compare data with other shooters. Both rulebooks allow any scope but recommend magnified scopes with external turrets and holdover reticles (NRL22 Section 5.A.4; PRS Rule 2.1.4).
 
-One option in our [shop](https://cybexprecisiongunworx.com/shop/) is the [Arken EP5](https://cybexprecisiongunworx.com/shop/arken-ep5/), an FFP Gen II 5-25×56 scope with a MIL reticle. It is also offered as the optional scope on the RimX Overwatch .22lr and Bronze Reaper .22lr.
+One option in our [shop](https://cybexprecisiongunworx.com/shop/) is the [Arken EP5 – Gen II 5-25×56](https://cybexprecisiongunworx.com/shop/arken-ep5/), an FFP Gen II 5-25×56 scope with a MIL reticle. It is also offered as the optional scope on the RimX Overwatch .22lr and Bronze Reaper .22lr.
 
 ### 3. A bipod and a rear bag
 

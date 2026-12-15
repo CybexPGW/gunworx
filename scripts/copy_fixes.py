@@ -78,8 +78,6 @@ _NAME_OVERRIDES = {
 # WooCommerce titles that should not be the storefront name. Applied by slug
 # so a later catalog sync does not put the WooCommerce title back.
 _TITLE_OVERRIDES = {
-    "arken-ep5": "Arken EP5",
-    "arken-ep5-7": "Arken EP5 7-35×56",
     "pelican-1720": "Pelican 1720",
 }
 
