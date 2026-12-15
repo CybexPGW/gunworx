@@ -57,6 +57,7 @@ _OLD_CASE_LINK = re.compile(r"see accessories for custom case", re.I)
 
 # WooCommerce descriptions still use another rifle's name, and the Bronze
 # Prometheus description says "MDT ACC Elite" while its spec list says Elite ACC.
+# Dominion's store copy says "custom 6mm PPC rifle"; the page says benchrest.
 # Applied by slug so a later catalog sync does not put the old wording back.
 _NAME_OVERRIDES = {
     "bronze-meridian-6-5cm": (
@@ -67,6 +68,9 @@ _NAME_OVERRIDES = {
         ("The Prometheus BlackForge 6.5", "The Bronze Prometheus 6.5CM"),
         ("the BlackForge", "the Bronze Prometheus 6.5CM"),
         ("MDT ACC Elite", "MDT Elite ACC"),
+    ),
+    "prometheus-dominion-6-ppc-benchrest-rifle": (
+        ("custom 6mm PPC rifle", "6mm PPC benchrest rifle"),
     ),
 }
 
