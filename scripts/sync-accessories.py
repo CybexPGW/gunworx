@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from copy_fixes import canonical_slug, fix_copy  # noqa: E402
+from copy_fixes import canonical_slug, fix_copy, storefront_name  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = "https://cybexprecisiongunworx.com"
@@ -196,7 +196,7 @@ def main():
         accessories.append({
             "id": f"wc-{p['id']}",
             "wooId": p["id"],
-            "name": clean_text(p["name"]),
+            "name": storefront_name(slug, clean_text(p["name"])),
             "slug": slug,
             "sku": p.get("sku") or f"CPG-{p['id']}",
             "price": price,

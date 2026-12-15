@@ -74,6 +74,12 @@ _NAME_OVERRIDES = {
     ),
 }
 
+# WooCommerce titles that should not be the storefront name. Applied by slug
+# so a later catalog sync does not put the WooCommerce title back.
+_TITLE_OVERRIDES = {
+    "arken-ep5": "Arken EP5",
+}
+
 
 def apply_product_names(slug, text):
     """Replace a mismatched product name in body copy for one storefront slug."""
@@ -82,6 +88,13 @@ def apply_product_names(slug, text):
     for old, new in _NAME_OVERRIDES.get(slug, ()):
         text = text.replace(old, new)
     return text
+
+
+def storefront_name(slug, name):
+    """Storefront title for a slug whose WooCommerce name should not be shown."""
+    if not isinstance(name, str):
+        return name
+    return _TITLE_OVERRIDES.get(slug, name)
 
 
 def canonical_slug(slug):
