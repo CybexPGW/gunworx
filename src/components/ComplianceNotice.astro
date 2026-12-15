@@ -4,8 +4,10 @@ import { MIN_AGE, prop65Text, isFFLProduct, isRestrictedProduct } from '../data/
 interface Props {
   /** Product category slug. Omit for a general (shop-wide) notice. */
   category?: string;
+  /** Replaces "Must be 21+ to purchase." The local-laws sentence stays. */
+  purchaseLine?: string;
 }
-const { category } = Astro.props;
+const { category, purchaseLine } = Astro.props;
 const showFFL = category ? isFFLProduct(category) : false;
 const showRestricted = category ? isRestrictedProduct(category) : true;
 const showProp65 = category ? category !== 'apparel' : true;
@@ -29,7 +31,7 @@ const showProp65 = category ? category !== 'apparel' : true;
       <span aria-hidden="true">⚠</span> <strong>California Prop 65:</strong> {prop65Text}
     </p>
   )}
-  <p class="age">Must be {MIN_AGE}+ to purchase. Buyers are responsible for knowing and obeying all local laws.</p>
+  <p class="age">{purchaseLine ?? `Must be ${MIN_AGE}+ to purchase.`} Buyers are responsible for knowing and obeying all local laws.</p>
 </div>
 
 <style>

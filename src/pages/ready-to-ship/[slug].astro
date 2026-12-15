@@ -247,7 +247,10 @@ const productOffers =
             <li>{rifle.backordered ? 'Backordered — we will email you when it is back in stock' : 'In stock — ships to your FFL dealer, no build queue'}</li>
           </ul>
 
-          <ComplianceNotice category={RTS_CATEGORY} />
+          <ComplianceNotice
+            category={RTS_CATEGORY}
+            purchaseLine={rifle.slug === 'prometheus-dominion-6-ppc-benchrest-rifle' ? 'Rifle sales are subject to state and local law.' : undefined}
+          />
         </div>
       </div>
 

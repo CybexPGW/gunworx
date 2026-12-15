@@ -57,6 +57,7 @@ _OLD_CASE_LINK = re.compile(r"see accessories for custom case", re.I)
 
 # WooCommerce descriptions still use another rifle's name, and the Bronze
 # Prometheus description says "MDT ACC Elite" while its spec list says Elite ACC.
+# Dominion's store copy says "custom 6mm PPC rifle"; the page says benchrest.
 # Applied by slug so a later catalog sync does not put the old wording back.
 _NAME_OVERRIDES = {
     "bronze-meridian-6-5cm": (
@@ -68,6 +69,15 @@ _NAME_OVERRIDES = {
         ("the BlackForge", "the Bronze Prometheus 6.5CM"),
         ("MDT ACC Elite", "MDT Elite ACC"),
     ),
+    "prometheus-dominion-6-ppc-benchrest-rifle": (
+        ("custom 6mm PPC rifle", "6mm PPC benchrest rifle"),
+    ),
+}
+
+# WooCommerce titles that should not be the storefront name. Applied by slug
+# so a later catalog sync does not put the WooCommerce title back.
+_TITLE_OVERRIDES = {
+    "arken-ep5": "Arken EP5",
 }
 
 
@@ -78,6 +88,13 @@ def apply_product_names(slug, text):
     for old, new in _NAME_OVERRIDES.get(slug, ()):
         text = text.replace(old, new)
     return text
+
+
+def storefront_name(slug, name):
+    """Storefront title for a slug whose WooCommerce name should not be shown."""
+    if not isinstance(name, str):
+        return name
+    return _TITLE_OVERRIDES.get(slug, name)
 
 
 def canonical_slug(slug):
