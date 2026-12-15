@@ -18,10 +18,10 @@
     "wooCategories": [
       "optics"
     ],
-    "description": "Model: EP 5 – FFP Gen II · Size: 7-35×56 · Reticle: VPR-MIL",
+    "description": "Model: EP 5 – Gen II FFP · Size: 7-35×56 · Reticle: VPR-MIL",
     "fullDescription": [],
     "highlights": [
-      "Model: EP 5 – FFP Gen II",
+      "Model: EP 5 – Gen II FFP",
       "Size: 7-35×56",
       "Reticle: VPR-MIL",
       "Tube: 34mm",
@@ -31,7 +31,7 @@
     "backordered": false,
     "featured": true,
     "specs": {
-      "Model": "EP 5 – FFP Gen II",
+      "Model": "EP 5 – Gen II FFP",
       "Size": "7-35×56",
       "Reticle": "VPR-MIL",
       "Tube": "34mm",
@@ -157,6 +157,57 @@
       "Reticle": "MIL-XT",
       "Tube": "34mm",
       "Feature 5": "No Rings"
+    }
+  },
+  {
+    "id": "wc-32331",
+    "wooId": 32331,
+    "name": "Lite 1-Piece Rifle Rest",
+    "slug": "lite-1-piece-rifle-rest",
+    "sku": "Lite Rest",
+    "price": 599.0,
+    "image": "/images/products/lite-1-piece-rifle-rest.webp",
+    "images": [
+      "/images/products/lite-1-piece-rifle-rest.webp"
+    ],
+    "category": "rests",
+    "categories": [
+      "rests"
+    ],
+    "wooCategory": "rests",
+    "wooCategories": [
+      "rests"
+    ],
+    "description": "Aluminum 1-Piece Rest · Uses the PQP front tops · Lightweight yet sturdy – 23 lbs",
+    "fullDescription": [],
+    "highlights": [
+      "Aluminum 1-Piece Rest",
+      "Uses the PQP front tops",
+      "Lightweight yet sturdy – 23 lbs",
+      "3 Individual Leveling Legs",
+      "Adjust Front Post to set Coarse Elevation",
+      "Fine Adjustment for Windage and Elevation with no slop",
+      "Ambidextrous",
+      "Carry Handle is Available Separately!!!",
+      "Hand Rest is Available Separately!!!",
+      "Superfeet Holder Available Separately!!!",
+      "Perfect for ARA, PSL, IR-5050, ABRA, USBR Competition"
+    ],
+    "inStock": true,
+    "backordered": true,
+    "featured": true,
+    "specs": {
+      "Feature 1": "Aluminum 1-Piece Rest",
+      "Feature 2": "Uses the PQP front tops",
+      "Lightweight yet sturdy": "23 lbs",
+      "Feature 4": "3 Individual Leveling Legs",
+      "Feature 5": "Adjust Front Post to set Coarse Elevation",
+      "Feature 6": "Fine Adjustment for Windage and Elevation with no slop",
+      "Feature 7": "Ambidextrous",
+      "Feature 8": "Carry Handle is Available Separately!!!",
+      "Feature 9": "Hand Rest is Available Separately!!!",
+      "Feature 10": "Superfeet Holder Available Separately!!!",
+      "Feature 11": "Perfect for ARA, PSL, IR-5050, ABRA, USBR Competition"
     }
   },
   {
@@ -937,9 +988,9 @@
     "slug": "pelican-1720",
     "sku": "Case-1720",
     "price": 520.0,
-    "image": "/images/products/no-title.webp",
+    "image": "/images/products/pelican-1720.webp",
     "images": [
-      "/images/products/no-title.webp"
+      "/images/products/pelican-1720.webp"
     ],
     "category": "cases",
     "categories": [
