@@ -15,6 +15,7 @@ const LEGACY_PATHS = {
   '/shop/bronxe-meridian': '/ready-to-ship/bronze-meridian-6-5cm/',
   '/shop/bronxe-meridian-6-5cm': '/ready-to-ship/bronze-meridian-6-5cm/',
   '/ready-to-ship/pqp-2500x-walnut-precision-elite': '/ready-to-ship/x-ring-authority-22lr/',
+  '/shop/no-title': '/shop/pelican-1720/',
 };
 
 function normalizePath(pathname) {
