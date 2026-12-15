@@ -2,7 +2,7 @@
   {
     "id": "wc-32184",
     "wooId": 32184,
-    "name": "Arken EP5 – 7",
+    "name": "Arken EP5 7-35×56",
     "slug": "arken-ep5-7",
     "sku": "ARK-7",
     "price": 735.0,
@@ -933,8 +933,8 @@
   {
     "id": "wc-32293",
     "wooId": 32293,
-    "name": "Pellecan 1720",
-    "slug": "no-title",
+    "name": "Pelican 1720",
+    "slug": "pelican-1720",
     "sku": "Case-1720",
     "price": 520.0,
     "image": "/images/products/no-title.webp",

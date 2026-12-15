@@ -7,7 +7,7 @@
  * then edit the arrays below – every page reads from this file.
  */
 
-/** Minimum age to enter the site / purchase (handguns & pistol uppers require 21; long guns 18). */
+/** Minimum age to enter the site. Handgun buyers must be 21. Rifle sales follow state and local law. */
 export const MIN_AGE = 21;
 
 /** Categories (from products.ts) that are serialized firearms and MUST ship to an FFL. */

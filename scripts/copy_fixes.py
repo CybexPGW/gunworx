@@ -42,6 +42,7 @@ def fix_copy(value):
 # The next `npm run sync` rewrites these so the published page slug stays put.
 _SLUGS = {
     "pqp-2500x-walnut-precision-elite": "x-ring-authority-22lr",
+    "no-title": "pelican-1720",
 }
 
 # These two pages keep a storefront heading and link even when WooCommerce
@@ -78,6 +79,8 @@ _NAME_OVERRIDES = {
 # so a later catalog sync does not put the WooCommerce title back.
 _TITLE_OVERRIDES = {
     "arken-ep5": "Arken EP5",
+    "arken-ep5-7": "Arken EP5 7-35×56",
+    "pelican-1720": "Pelican 1720",
 }
 
 
@@ -102,6 +105,7 @@ def canonical_slug(slug):
 
     Bronze Meridian is still published as bronxe-meridian. X-Ring Authority
     is still published under the old pqp-2500x-walnut-precision-elite slug.
+    The Pelican 1720 case is still published as no-title.
     """
     slug = (slug or "").replace("bronxe", "bronze")
     return _SLUGS.get(slug, slug)

@@ -77,7 +77,7 @@ export const GET: APIRoute = async () => {
     `- [Shipping & Delivery Policy](${SITE}/policies/shipping/): FFL firearm shipping workflow, adult signature rules, and accessory shipping details.`,
     `- [Return & Refund Policy](${SITE}/policies/returns/): Return eligibility, inspection windows, and firearm transfer finality rules.`,
     `- [Restricted States & Legal Notices](${SITE}/policies/restricted-states/): State/local compliance rules, buyer verification responsibilities, and California Prop 65 notice.`,
-    `- [Terms & Conditions](${SITE}/policies/terms/): Terms of sale, age requirements (21+), and compliance terms.`,
+    `- [Terms & Conditions](${SITE}/policies/terms/): Terms of sale, age requirements (21+ for handguns; rifle sales follow state and local law), and compliance terms.`,
     `- [Privacy Policy](${SITE}/policies/privacy/): Customer data handling, FFL record retention, and privacy rights.`,
     '',
     '## Optional',

@@ -20,7 +20,7 @@ faq:
   - q: "How long does the whole process take?"
     a: "Once your order ships, delivery to your dealer usually takes a few business days. Most Cybex orders ship within 1–3 business days via insured carrier (shipping policy). The pickup visit is typically quick, unless your state has a waiting period or the background check is delayed."
   - q: "How old do I have to be?"
-    a: "Federal law sets minimum ages for purchasing from a dealer, and some states set higher limits. Cybex Precision Gunworx requires handgun buyers to be 21 or older. Rifle sales are subject to state law. See our Terms for details."
+    a: "Federal law sets minimum ages for purchasing from a dealer, and some states set higher limits. Cybex Precision Gunworx requires handgun buyers to be 21 or older. Rifle sales are subject to state and local law. See our Terms for details."
   - q: "Can rifles ship to every state?"
     a: "No. Some states and localities restrict certain firearms or add requirements. Check our Restricted States page, and confirm with your local dealer before ordering."
   - q: "What does the transfer cost?"
@@ -104,7 +104,7 @@ Once your order ships, delivery to your dealer usually takes a few business days
 
 ### How old do I have to be?
 
-Federal law sets minimum ages for purchasing from a dealer, and some states set higher limits. **Cybex Precision Gunworx requires handgun buyers to be 21 or older. Rifle sales are subject to state law.** See our [Terms](/policies/terms/) for details.
+Federal law sets minimum ages for purchasing from a dealer, and some states set higher limits. **Cybex Precision Gunworx requires handgun buyers to be 21 or older. Rifle sales are subject to state and local law.** See our [Terms](/policies/terms/) for details.
 
 ### Can rifles ship to every state?
 
