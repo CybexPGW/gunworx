@@ -96,13 +96,13 @@
     "wooCategories": [
       "optics"
     ],
-    "description": "NightForce (Demo Model) · Model: Benchrest – SFP · Size: 4-42×56 · Reticle: 2DD",
+    "description": "NightForce (Demo Model) · Model: Benchrest – SFP · Size: 12-42×56 · Reticle: 2DD",
     "fullDescription": [
       "NightForce (Demo Model)"
     ],
     "highlights": [
       "Model: Benchrest – SFP",
-      "Size: 4-42×56",
+      "Size: 12-42×56",
       "Reticle: 2DD",
       "Tube: 30mm",
       "No Rings"
@@ -112,7 +112,7 @@
     "featured": true,
     "specs": {
       "Model": "Benchrest – SFP",
-      "Size": "4-42×56",
+      "Size": "12-42×56",
       "Reticle": "2DD",
       "Tube": "30mm",
       "Feature 5": "No Rings"
