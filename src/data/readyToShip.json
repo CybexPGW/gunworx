@@ -145,7 +145,7 @@
           },
           {
             "label": "Reticle",
-            "value": "VHR, MIL, Illuminated"
+            "value": "VPR, MIL, Illuminated"
           }
         ]
       },
@@ -316,7 +316,7 @@
           },
           {
             "label": "Reticle",
-            "value": "VHR, MIL, Illuminated"
+            "value": "VPR, MIL, Illuminated"
           }
         ]
       },
@@ -501,7 +501,7 @@
           },
           {
             "label": "Reticle",
-            "value": "VHR, MIL, Illuminated"
+            "value": "VPR, MIL, Illuminated"
           }
         ]
       },
@@ -730,7 +730,7 @@
       "The barrel is threaded 5/8×24 and fitted with an EC Tuner muzzle brake, allowing the shooter to fine-tune barrel harmonics and recoil impulse for maximum precision.",
       "The trigger system is equally refined. A TriggerTech Diamond trigger adjustable from 4 to 32 ounces provides an exceptionally crisp, clean break with virtually zero creep. Whether shooting from the bench, prone in competition, or engaging targets in the field, the trigger delivers the consistency and control precision shooters expect.",
       "The entire system is housed in an MDT Sporting Goods XRS chassis finished in Flat Dark Earth. Combining the ergonomics of a traditional stock with the modular advantages of a modern chassis system, the XRS offers outstanding shooter comfort and adaptability. This rifle is equipped with the enclosed forend and additional XRS forend weight, creating exceptional balance and stability for prone shooting, barricade work, or long days on the range.",
-      "Optional: Topping the package is an Arken Optics EP-5 5-25×56 optic featuring a 34mm tube, first focal plane design, illuminated VHR MIL reticle, and the clarity needed to maximize the rifle’s long-range capability.",
+      "Optional: Topping the package is an Arken Optics EP-5 5-25×56 optic featuring a 34mm tube, first focal plane design, illuminated VPR MIL reticle, and the clarity needed to maximize the rifle’s long-range capability.",
       "The CF 02-2 was never intended to be a safe queen. It was built to perform—whether on the competition line, in a prairie dog town, or on steel at distance. Every component was selected with purpose, and every detail reflects a commitment to precision craftsmanship."
     ],
     "specGroups": [
@@ -843,7 +843,7 @@
           },
           {
             "label": "Reticle",
-            "value": "VHR, MIL, Illuminated"
+            "value": "VPR, MIL, Illuminated"
           }
         ]
       }
@@ -1215,7 +1215,7 @@
       "At the core of the build is a heavy varmint contour 6mm PPC barrel produced by Preferred Barrel Blanks and precision-machined by Kelbly’s specifically to interface with the Prometheus action. Featuring a 1:14 twist and substantial 1.200” to .920” HV contour, the barrel was selected to optimize harmonic stability, minimize thermal shift, and deliver exceptional shot-to-shot consistency under match conditions. An integrated 20 MOA Picatinny rail provides a rigid optics mounting solution suited for serious competition use.",
       "Trigger performance is handled by the outstanding TriggerTech Diamond trigger system, adjustable from an ultra-light 4 ounces up to 32 ounces. The break is exceptionally crisp, clean, and predictable — exactly what experienced benchrest shooters expect when precision matters most.",
       "The barreled action is Epoxy bedded into a Protektor Model Remington 700-pattern stock configured specifically for the Prometheus action and finished in a rich Coffee color. Proper bedding enhances long-term stability, maintains repeatable harmonics, and ensures the rifle tracks consistently during recoil while preserving the traditional benchrest aesthetic.",
-      "For shooters seeking a turnkey precision package, the rifle can optionally be paired with an Arken Optics EP-5 5-25×56 FFP optic mounted in 34mm Monstrum Tactical rings. Featuring a first focal plane illuminated VHR MIL reticle and reliable tracking performance, the EP-5 complements the rifle’s precision-focused mission exceptionally well.",
+      "For shooters seeking a turnkey precision package, the rifle can optionally be paired with an Arken Optics EP-5 5-25×56 FFP optic mounted in 34mm Monstrum Tactical rings. Featuring a first focal plane illuminated VPR MIL reticle and reliable tracking performance, the EP-5 complements the rifle’s precision-focused mission exceptionally well.",
       "This rifle was built specifically for benchrest competition and precision load development, emphasizing refined ergonomics, mechanical repeatability, and uncompromising accuracy potential.",
       "While classified as a “blem” configuration due to minor cosmetic inconsistencies near the left-side port area, these imperfections are purely cosmetic and have no impact on functionality or performance."
     ],
@@ -1329,7 +1329,7 @@
           },
           {
             "label": "Reticle",
-            "value": "VHR, MIL, Illuminated"
+            "value": "VPR, MIL, Illuminated"
           },
           {
             "label": "Rings",
@@ -1590,7 +1590,7 @@
       "The muzzle system is equally refined. Threaded 5/8×24 and equipped with an EC Tuner muzzle brake, the rifle allows shooters to tune barrel harmonics for specific ammunition loads while dramatically reducing recoil. The result is flatter tracking, faster follow-up shots, and tighter groups at distance.",
       "Trigger control is entrusted to the legendary TriggerTech Diamond trigger, adjustable from an ultra-light 4 ounces to 32 ounces. Crisp, clean, and glass-like in its break, it provides the kind of control serious precision shooters demand when every ounce of pressure matters.",
       "The entire system is housed in a MasterPiece Arms BA chassis with a folding stock, finished in rugged FDE. Designed for both stability and adaptability, the chassis delivers exceptional ergonomics from prone positions, barricades, or field environments. The folding stock enhances portability without sacrificing rigidity, making the rifle equally at home on the competition line or in the backcountry.",
-      "Optionally, the rifle can be paired with the Arken Optics EP-5 7-35×56 optic featuring a 34mm tube, first focal plane design, illuminated VHR MIL reticle, and crystal-clear long-range capability."
+      "Optionally, the rifle can be paired with the Arken Optics EP-5 7-35×56 optic featuring a 34mm tube, first focal plane design, illuminated VPR MIL reticle, and crystal-clear long-range capability."
     ],
     "specGroups": [
       {
@@ -1702,7 +1702,7 @@
           },
           {
             "label": "Reticle",
-            "value": "VHR, MIL, Illuminated"
+            "value": "VPR, MIL, Illuminated"
           }
         ]
       },
