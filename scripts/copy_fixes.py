@@ -16,6 +16,7 @@ _REPLACEMENTS = (
     ("Luminated", "Illuminated"),
     ("Harrel Tuners", "Harrell Tuners"),
     ("Holeshot", "HoleShot"),
+    ("VHR", "VPR"),
 )
 
 _FF1 = re.compile(r"\bFF1\b")
