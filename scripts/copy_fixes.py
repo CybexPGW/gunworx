@@ -73,6 +73,29 @@ _NAME_OVERRIDES = {
     "prometheus-dominion-6-ppc-benchrest-rifle": (
         ("custom 6mm PPC rifle", "6mm PPC benchrest rifle"),
     ),
+    "nightforce-benchrest": (
+        ("4-42×56", "12-42×56"),
+    ),
+    "x-shot-precision-valkyrie-22lr": (
+        ("first focal plane", "second focal plane"),
+    ),
+    "rx-03-2a-prairie-ghost": (
+        ("illuminated VHR system", "illuminated VPR system"),
+    ),
+}
+
+# Spec values WooCommerce still has wrong. Applied by slug and label so a
+# later catalog sync does not put the old spec back.
+_SPEC_OVERRIDES = {
+    "x-shot-precision-valkyrie-22lr": (
+        ("Focal Plane", "FFP", "SFP"),
+    ),
+    "bronze-reaper": (
+        ("Reticle", "VHR, MIL, Illuminated", "VPR, MIL, Illuminated"),
+    ),
+    "rx-03-2a-prairie-ghost": (
+        ("Reticle", "VHR, MIL, Illuminated", "VPR, MIL, Illuminated"),
+    ),
 }
 
 # WooCommerce titles that should not be the storefront name. Applied by slug
@@ -107,6 +130,16 @@ def canonical_slug(slug):
     """
     slug = (slug or "").replace("bronxe", "bronze")
     return _SLUGS.get(slug, slug)
+
+
+def apply_spec_overrides(slug, groups):
+    """Correct a known spec value for one storefront slug."""
+    for label, old, new in _SPEC_OVERRIDES.get(slug, ()):
+        for group in groups or []:
+            for item in group.get("items") or []:
+                if item.get("label") == label and item.get("value") == old:
+                    item["value"] = new
+    return groups
 
 
 def apply_storefront_specs(slug, groups):

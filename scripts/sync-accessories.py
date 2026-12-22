@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from copy_fixes import canonical_slug, fix_copy, storefront_name  # noqa: E402
+from copy_fixes import apply_product_names, canonical_slug, fix_copy, storefront_name  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = "https://cybexprecisiongunworx.com"
@@ -164,8 +164,8 @@ def main():
             new_manifest[fname] = cache_key
             local_images.append(f"/images/products/{fname}")
 
-        bullets = extract_bullets(p.get("description", ""))
-        paras = extract_paragraphs(p.get("description", ""), p["name"])
+        bullets = [apply_product_names(slug, item) for item in extract_bullets(p.get("description", ""))]
+        paras = [apply_product_names(slug, item) for item in extract_paragraphs(p.get("description", ""), p["name"])]
         if paras:
             if len(paras[0]) < 40 and bullets:
                 lead = paras[0].rstrip(":")
@@ -186,12 +186,12 @@ def main():
         for i, b in enumerate(bullets, 1):
             if ": " in b:
                 k, v = b.split(": ", 1)
-                specs[k.strip()] = v.strip()
+                specs[k.strip()] = apply_product_names(slug, v.strip())
             elif " – " in b:
                 k, v = b.split(" – ", 1)
-                specs[k.strip()] = v.strip()
+                specs[k.strip()] = apply_product_names(slug, v.strip())
             else:
-                specs[f"Feature {i}"] = b
+                specs[f"Feature {i}"] = apply_product_names(slug, b)
 
         accessories.append({
             "id": f"wc-{p['id']}",
