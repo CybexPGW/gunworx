@@ -1133,7 +1133,11 @@
           },
           {
             "label": "Trigger Adjustment Range",
-            "value": "<4 oz to 32 oz; optional Bix’n Andy 700 Competition: 30 to 800 g (about 1 oz to 1.75 lb / ~28 oz)"
+            "value": "<4 oz to 32 oz"
+          },
+          {
+            "label": "Optional Bix’n Andy 700 Competition",
+            "value": "30 to 800 g (about 1 oz to 1.75 lb / ~28 oz)"
           }
         ]
       },

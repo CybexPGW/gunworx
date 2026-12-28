@@ -128,10 +128,8 @@ _NAME_OVERRIDES = {
 # 30 to 800 g (~1 oz to 28 oz / 1.75 lb). X-Ring lists both triggers.
 _TT_DIAMOND_RANGE = "<4 oz to 32 oz"
 _BIXN_ANDY_RANGE = "30 to 800 g (~1 oz to 28 oz / 1.75 lb)"
-_XRING_TRIGGER_RANGE = (
-    "<4 oz to 32 oz; optional Bix’n Andy 700 Competition: "
-    "30 to 800 g (about 1 oz to 1.75 lb / ~28 oz)"
-)
+_BIXN_ANDY_PROSE_RANGE = "30 to 800 g (about 1 oz to 1.75 lb / ~28 oz)"
+_XRING_OPTIONAL_BIX_LABEL = "Optional Bix’n Andy 700 Competition"
 _SPEC_OVERRIDES = {
     "x-shot-precision-valkyrie-22lr": (
         ("Focal Plane", "FFP", "SFP"),
@@ -165,8 +163,8 @@ _SPEC_OVERRIDES = {
         ("Trigger Adjustment Range", "4–32 oz", _TT_DIAMOND_RANGE),
     ),
     "x-ring-authority-22lr": (
-        ("Trigger Adjustment Range", "4-32 oz", _XRING_TRIGGER_RANGE),
-        ("Trigger Adjustment Range", "4–32 oz", _XRING_TRIGGER_RANGE),
+        ("Trigger Adjustment Range", "4-32 oz", _TT_DIAMOND_RANGE),
+        ("Trigger Adjustment Range", "4–32 oz", _TT_DIAMOND_RANGE),
     ),
     "prometheus-dominion-6-ppc-benchrest-rifle": (
         ("Trigger Adjustment Range", "4-32 oz", _TT_DIAMOND_RANGE),
@@ -231,21 +229,35 @@ def apply_spec_overrides(slug, groups):
                     item["value"] = new
     # Any remaining TriggerTech Diamond 4-32 oz spec, including a rifle added
     # after these slug overrides were written. Valkyrie uses the Bix'n Andy
-    # range; X-Ring lists both triggers.
+    # range.
     if slug != "x-shot-precision-valkyrie-22lr":
-        fallback = (
-            _XRING_TRIGGER_RANGE
-            if slug == "x-ring-authority-22lr"
-            else _TT_DIAMOND_RANGE
-        )
         for group in groups or []:
             for item in group.get("items") or []:
                 if item.get("label") == "Trigger Adjustment Range" and item.get("value") in (
                     "4-32 oz",
                     "4–32 oz",
                 ):
-                    item["value"] = fallback
+                    item["value"] = _TT_DIAMOND_RANGE
+    if slug == "x-ring-authority-22lr":
+        _ensure_xring_optional_bix_range(groups)
     return groups
+
+
+def _ensure_xring_optional_bix_range(groups):
+    """Keep the optional Bix'n Andy pull range on the X-Ring spec card."""
+    for group in groups or []:
+        if (group.get("title") or "").lower() != "trigger":
+            continue
+        items = group.setdefault("items", [])
+        for item in items:
+            if item.get("label") == _XRING_OPTIONAL_BIX_LABEL:
+                item["value"] = _BIXN_ANDY_PROSE_RANGE
+                return
+        items.append({
+            "label": _XRING_OPTIONAL_BIX_LABEL,
+            "value": _BIXN_ANDY_PROSE_RANGE,
+        })
+        return
 
 
 def apply_storefront_specs(slug, groups):
