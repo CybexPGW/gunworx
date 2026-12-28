@@ -24,32 +24,83 @@ const comparison = [
 
 const faqs = [
   {
-    q: 'What is the difference between rimfire and centerfire ammunition?',
-    a: 'It comes down to how the cartridge is primed. Centerfire ammunition uses a separate primer seated in the center of the case base. Rimfire ammunition holds its priming compound inside the hollow rim of the case, and the firing pin strikes the rim to ignite it. Caliber alone does not determine which type a cartridge is.',
+    q: 'What is the difference between a centerfire and a rimfire rifle?',
+    a: 'It is how the cartridge is primed. A centerfire rifle fires cartridges with a separate primer seated in the center of the case head. A rimfire rifle, such as a .22LR, fires cartridges that carry the priming compound inside the hollow rim, and the firing pin strikes the rim. Caliber alone does not decide which type a cartridge is; the priming system does.',
   },
   {
-    q: 'Can you reload rimfire ammunition?',
-    a: 'Conventional rimfire ammunition is not designed to be reloaded. That is why precision rimfire shooters test different brands, product lines, and manufacturing lots of factory ammunition to find what their rifle shoots best.',
+    q: 'Is rimfire as accurate as centerfire?',
+    a: 'Both can be built to compete at the highest level, and each is judged at the distances its matches use. Rimfire benchrest and PRS Rimfire are serious disciplines with national-level competition. ARA targets are set at a minimum of 50 yards, and IR 50/50 matches are shot at 50 yards and 50 meters, where a single X can decide a match. A precision-built .22 with a match barrel, a quality action, and a tuner can hold those tiny scoring rings. Centerfire benchrest, where the 6mm PPC has long been the standard, is shot at 100 to 300 yards, and centerfire PRS and long-range matches go farther. In both, the rifle, the ammunition, and the shooter decide the result.',
+  },
+  {
+    q: 'Is rimfire cheaper to shoot than centerfire?',
+    a: 'Yes, mainly because of ammunition. Typical match .22LR costs cents to well under $1 per round, while factory centerfire match ammunition typically runs about $1.50 to $3 or more per round. Rimfire barrels also last longer, typically tens of thousands of rounds compared with a few thousand for many centerfire cartridges. Costs vary by ammunition, match format, and venue.',
+  },
+  {
+    q: 'Which competitions are rimfire and which are centerfire?',
+    a: 'Rimfire competitions include ARA and IR 50/50 rimfire benchrest, which are scored on paper, and PRS Rimfire and NRL22, which are timed, positional matches on steel and paper. Both PRS Rimfire and NRL22 require .22 Long Rifle. Centerfire competitions include centerfire benchrest, such as NBRSA short-range group and score matches at 100 to 300 yards, centerfire PRS and NRL, and long-range and ELR matches. Each organization publishes its own rulebook, and rules change from season to season.',
+  },
+  {
+    q: 'Does rimfire training carry over to centerfire?',
+    a: 'Yes, in large part. PRS Rimfire uses the same skill set as centerfire PRS: building stable positions on barricades and props, reading wind, and making hits under time pressure, at a fraction of the cost per round. Rimfire is also very wind-sensitive, which makes it a good teacher. The main differences when you move to centerfire are recoil, longer distances, and, for many competitors, handloading.',
   },
   {
     q: 'Should a beginner start with rimfire or centerfire?',
-    a: 'Most new precision shooters progress fastest on rimfire. Low recoil, cheap ammunition, and close-range matches mean more trigger time and faster skill-building. Many top centerfire competitors still train on rimfire.',
+    a: 'Most new precision shooters progress fastest on rimfire. Low recoil, lower ammunition costs, and close-range matches mean more trigger time and faster skill-building. Many top centerfire competitors still train on rimfire. If your goal is centerfire PRS, benchrest, or long range from the start, a centerfire rifle can still be the right first choice.',
   },
   {
-    q: 'Is a .22LR really accurate enough for serious competition?',
-    a: 'Yes. Rimfire benchrest and PRS Rimfire are serious disciplines with national-level competition. A precision-built .22 with a match barrel, a quality action, and a tuner can hold the tiny scoring rings used in ARA and IR 50/50 benchrest.',
+    q: 'Can you reload rimfire ammunition?',
+    a: 'Conventional rimfire ammunition is not designed to be reloaded. That is why precision rimfire shooters test different brands, product lines, and manufacturing lots of factory ammunition to find what their rifle shoots best. Many centerfire competitors handload, which gives them control over component selection and consistency.',
   },
   {
-    q: 'What does a tuner do on a rimfire rifle?',
-    a: 'A tuner is an adjustable weight on the muzzle that changes barrel harmonics. Setting it for your ammunition lot can noticeably tighten groups and reduce vertical dispersion, which is why our benchrest rimfire rifles include one.',
+    q: 'Do rimfire and centerfire rifles ship the same way?',
+    a: 'Yes. Every rifle we sell, rimfire or centerfire, ships to your FFL dealer, not to your door. The dealer’s license must be verified before the rifle ships, and at pickup you complete the required paperwork and background check. Every rifle is professionally assembled, test-fired with match-grade ammunition, and cleaned. Rifles shipping with scopes are zeroed at 50 yards (rimfire) or 100 yards (centerfire). Rifle sales are subject to state and local law, and some states restrict certain firearms, so check our Restricted States policy before ordering.',
+  },
+];
+
+const relatedReading = [
+  { label: 'Ready-to-Ship rifles', href: '/ready-to-ship/' },
+  { label: 'Shop', href: '/shop/' },
+  { label: 'How FFL Transfers Work', href: '/blog/how-ffl-transfers-work/' },
+  { label: 'FFL Transfer Service', href: '/ffl-transfer/' },
+  { label: 'Getting Started in ARA Rimfire Benchrest', href: '/blog/getting-started-ara-rimfire-benchrest/' },
+  { label: 'PRS Rimfire vs. NRL22: Getting Started in 2027', href: '/blog/getting-started-prs-rimfire-nrl22/' },
+  { label: 'Reading a 25-Bull Card: X-Count vs. Score', href: '/blog/xcount-vs-score-25-bull-card/' },
+  { label: 'Why Ammo Lot Testing Matters for .22LR Accuracy', href: '/blog/22lr-ammo-lot-testing/' },
+  { label: 'One-Piece vs. Two-Piece Benchrest Rests', href: '/blog/one-piece-vs-two-piece-benchrest-rests/' },
+  { label: 'Rimfire Benchrest Scopes', href: '/blog/rimfire-benchrest-scopes/' },
+  { label: 'Benchrest Rear Bag Setup', href: '/blog/benchrest-rear-bag-setup/' },
+  { label: 'Shipping policy', href: '/policies/shipping/' },
+  { label: 'Restricted States', href: '/policies/restricted-states/' },
+];
+
+const sources = [
+  {
+    label: 'SAAMI Glossary, “Rimfire Cartridge”',
+    href: 'https://saami.org/glossary/rimfire-cartridge/',
   },
   {
-    q: 'Is 6.5 Creedmoor good for ELR?',
-    a: 'A heavy-barreled 6.5 Creedmoor is an excellent, manageable entry into long-range and 1,000-yard+ shooting. True ELR (well beyond a mile) usually moves to larger magnum cartridges. Call us and we can talk through your goals.',
+    label: 'SAAMI Glossary, “Centerfire Primer”',
+    href: 'https://saami.org/glossary/centerfire-primer/',
   },
   {
-    q: 'Do your rifles come ready to shoot?',
-    a: 'Yes. Every rifle is professionally assembled, test-fired with match-grade ammunition, and cleaned. Rifles shipping with scopes are zeroed at 50 yards (rimfire) or 100 yards (centerfire). Each ships to your FFL dealer.',
+    label: 'American Rimfire Association, ARA Rule Book 2026 (target distance minimum 50 yards)',
+    href: 'https://www.americanrimfire.com/media/ara-rule-book-2026.pdf',
+  },
+  {
+    label: 'IR 50/50 Rulebook, revised December 20, 2025 (rimfire only, no magnums; 50 yards and 50 meters), linked from',
+    href: 'https://ir5050.com/downloads',
+  },
+  {
+    label: 'NBRSA Short Range Rule Book, Revision 47, January 2025 (100, 200, and 300 yards)',
+    href: 'https://www.nbrsa.org/wp-content/uploads/2025/07/rule_book_nbrsa_short_range.pdf',
+  },
+  {
+    label: 'Cybex Precision Gunworx, PRS Rimfire vs. NRL22: Getting Started in 2027 (both series require .22 Long Rifle)',
+    href: 'https://cybexprecisiongunworx.com/blog/getting-started-prs-rimfire-nrl22/',
+  },
+  {
+    label: 'Cybex Precision Gunworx, What Does Ship to FFL Mean? How an FFL Transfer Works',
+    href: 'https://cybexprecisiongunworx.com/blog/how-ffl-transfers-work/',
   },
 ];
 
@@ -90,7 +141,7 @@ const stages = [
 
 <BaseLayout
   title="Rimfire vs. Centerfire: Which Precision Rifle Is Right for You?"
-  description="Rimfire vs. centerfire explained: how each cartridge is primed, why it matters for ammunition, how competitions differ, and which in-stock precision rifle fits your discipline and experience level."
+  description="Rimfire vs. centerfire rifles: the difference is how the cartridge is primed. Compare accuracy, cost, ARA, IR 50/50, NRL22, PRS Rimfire, and centerfire competition."
   type="article"
 >
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -99,6 +150,7 @@ const stages = [
       {
         '@type': 'Article',
         headline: 'Rimfire vs. Centerfire: Which Precision Rifle Is Right for You?',
+        description: 'Rimfire vs. centerfire rifles: the difference is how the cartridge is primed. Compare accuracy, cost, ARA, IR 50/50, NRL22, PRS Rimfire, and centerfire competition.',
         author: { '@type': 'Organization', name: 'Cybex Precision Gunworx' },
         publisher: { '@type': 'Organization', name: 'Cybex Precision Gunworx' },
         mainEntityOfPage: `${site}${path}`,
@@ -122,7 +174,8 @@ const stages = [
       </div>
       <span class="guide-eyebrow">Shooter’s Guide</span>
       <h1>Rimfire vs. Centerfire</h1>
-      <p>Which precision rifle fits your discipline? A straight-talk guide to PRS Rimfire, benchrest, PRS, and long range, with in-stock picks for each.</p>
+      <p class="guide-lede">The difference between a centerfire and a rimfire rifle is how the cartridge is primed. A centerfire cartridge has a separate primer seated in the center of the case head. A rimfire cartridge, such as .22 Long Rifle, carries its priming compound inside the hollow rim, and the firing pin strikes the rim (<a href="https://saami.org/glossary/centerfire-primer/" target="_blank" rel="noopener noreferrer">SAAMI</a>).</p>
+      <p class="guide-lede">For competition, that difference shapes cost, recoil, and distance more than accuracy. A precision .22LR rifle is accurate enough for national-level benchrest, where matches are decided by fractions of a scoring ring at 50 yards. Centerfire rifles carry the same precision out to longer distances. Rimfire suits PRS Rimfire, NRL22, and rimfire benchrest (ARA, IR 50/50). Centerfire suits PRS, NRL, centerfire benchrest, and long range.</p>
       <nav class="guide-topics" aria-label="On this page">
         <a href="#priming">How They’re Primed</a>
         <a href="#ammunition">Ammunition</a>
@@ -384,7 +437,7 @@ const stages = [
         <span class="label">From the Builder</span>
         <h3>Why We Build Complete Rifle Packages</h3>
         <p>I started in centerfire shooting, and most of my rifle-building experience comes from that world. Today I’m expanding into precision rimfire benchrest shooting and competition.</p>
-        <p>Both disciplines demand specialized equipment, and many shooters don’t have the time, experience, or resources to assemble a competitive custom rifle themselves, especially as they move into more demanding competition. So I decided to put that experience to work in complete rifle packages: proven components, assembled, test-fired, and ready to compete.</p>
+        <p>Both disciplines demand specialized equipment, and many shooters don’t have the time, experience, or resources to assemble a competitive rifle themselves, especially as they move into more demanding competition. So I decided to put that experience to work in complete rifle packages. All of our rifles are custom-assembled by Cybex Precision Gunworx: proven components, assembled, test-fired, and ready to compete.</p>
         <div class="builder-actions">
           <a href="/ready-to-ship/?type=rimfire" class="btn btn-outline">Rimfire Rifles ({rimfireCount})</a>
           <a href="/ready-to-ship/?type=centerfire" class="btn btn-outline">Centerfire Rifles ({centerfireCount})</a>
@@ -408,6 +461,49 @@ const stages = [
           </details>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Related reading -->
+  <section class="section" id="related-reading">
+    <div class="container" style="max-width: 860px;">
+      <div class="section-header">
+        <span class="label">Keep Exploring</span>
+        <h2>Related reading</h2>
+      </div>
+      <ul class="guide-related">
+        {relatedReading.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <section class="section section-dark" id="disclaimer">
+    <div class="container" style="max-width: 860px;">
+      <div class="section-header">
+        <span class="label">Please Note</span>
+        <h2>Disclaimer</h2>
+      </div>
+      <p class="guide-disclaimer">This guide is for general education only and is not legal advice. Firearm purchases, transfers, and shipping follow federal law and the laws of your state and locality. See our <a href="/policies/shipping/">shipping</a> and <a href="/policies/restricted-states/">Restricted States</a> policies, and confirm the rules that apply to you before you buy. Match rules are set by each sanctioning organization and change over time, so check the current rulebook for your discipline. Costs, distances, and product details are typical or as listed at the time of writing and can change.</p>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="section section-darker" id="sources">
+    <div class="container" style="max-width: 860px;">
+      <div class="section-header">
+        <span class="label">References</span>
+        <h2>Sources</h2>
+      </div>
+      <ol class="guide-sources">
+        {sources.map((item) => (
+          <li>
+            {item.label}: <a href={item.href} target="_blank" rel="noopener noreferrer">{item.href}</a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -515,6 +611,14 @@ const stages = [
     display: inline-block; margin-bottom: var(--space-sm);
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cpg-accent);
   }
+  .guide-header .guide-lede {
+    max-width: 760px; margin-left: auto; margin-right: auto;
+    color: var(--cpg-silver); font-size: 1.05rem; line-height: 1.75; text-align: left;
+  }
+  .guide-header .guide-lede + .guide-lede { margin-top: var(--space-md); }
+  .guide-header .guide-lede a {
+    color: #ff4d6a; text-decoration: underline; text-underline-offset: 3px;
+  }
   .guide-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xl); }
   .guide-jump a {
     padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
@@ -607,4 +711,28 @@ const stages = [
   }
   .guide-faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
   .guide-faq details p { padding: 0 18px 18px; color: var(--cpg-silver); line-height: 1.75; }
+
+  .guide-related {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+    padding: var(--space-xl); border-radius: var(--radius-lg);
+    background: var(--cpg-charcoal); border: 1px solid var(--cpg-border);
+  }
+  .guide-related li { position: relative; padding-left: 18px; }
+  .guide-related li::before {
+    content: ''; position: absolute; left: 0; top: 11px; width: 8px; height: 2px; background: var(--cpg-accent);
+  }
+  .guide-related a, .guide-disclaimer a, .guide-sources a {
+    color: #ff4d6a; text-decoration: underline; text-underline-offset: 3px; word-break: break-word;
+  }
+  .guide-disclaimer {
+    padding: var(--space-xl); border-radius: var(--radius-lg);
+    background: var(--cpg-charcoal); border: 1px solid var(--cpg-border);
+    color: var(--cpg-light); line-height: 1.8;
+  }
+  .guide-sources {
+    display: grid; gap: 12px; padding: var(--space-xl) var(--space-xl) var(--space-xl) 2.4rem;
+    border-radius: var(--radius-lg); background: var(--cpg-charcoal); border: 1px solid var(--cpg-border);
+    color: var(--cpg-light); line-height: 1.7; list-style: decimal;
+  }
+  .guide-sources li::marker { color: var(--cpg-accent); font-weight: 700; }
 </style>
