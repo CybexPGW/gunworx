@@ -349,7 +349,7 @@ const related = [
   }
 
   @media (max-width: 1024px) {
-    .post-layout { grid-template-columns: 1fr; }
+    .post-layout { grid-template-columns: minmax(0, 1fr); }
     .post-aside { position: static; order: -1; }
     .post-aside-cta { display: none; }
     .post-main { max-width: none; }
@@ -388,6 +388,7 @@ const related = [
     text-decoration-color: rgba(255, 77, 106, 0.4);
     text-underline-offset: 3px;
     transition: text-decoration-color var(--transition-fast);
+    overflow-wrap: anywhere;
   }
   .prose a:hover { text-decoration-color: currentColor; }
   .prose ul, .prose ol { padding-left: 1.4em; }
@@ -415,6 +416,7 @@ const related = [
   }
   .prose table {
     width: 100%;
+    max-width: 100%;
     border-collapse: collapse;
     font-size: 0.95rem;
     display: block;
