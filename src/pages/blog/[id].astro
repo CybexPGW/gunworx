@@ -278,7 +278,7 @@ const related = [
     gap: var(--space-3xl);
     align-items: start;
   }
-  .post-main { max-width: 760px; }
+  .post-main { max-width: 760px; min-width: 0; }
   .post-hero { margin: 0 0 var(--space-2xl); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--cpg-border); background: var(--cpg-darker); }
   .post-hero img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; }
 
@@ -357,7 +357,7 @@ const related = [
 </style>
 
 <style is:global>
-  .prose { color: var(--cpg-light); font-size: 1.07rem; line-height: 1.8; }
+  .prose { color: var(--cpg-light); font-size: 1.07rem; line-height: 1.8; overflow-wrap: break-word; }
   .prose > * + * { margin-top: 1.15em; }
   .prose h2 {
     margin-top: 2.2em;
@@ -388,6 +388,7 @@ const related = [
     text-decoration-color: rgba(255, 77, 106, 0.4);
     text-underline-offset: 3px;
     transition: text-decoration-color var(--transition-fast);
+    overflow-wrap: anywhere;
   }
   .prose a:hover { text-decoration-color: currentColor; }
   .prose ul, .prose ol { padding-left: 1.4em; }
@@ -415,6 +416,7 @@ const related = [
   }
   .prose table {
     width: 100%;
+    max-width: 100%;
     border-collapse: collapse;
     font-size: 0.95rem;
     display: block;
