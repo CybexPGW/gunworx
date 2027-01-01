@@ -44,6 +44,11 @@ SHOP_GROUPS = (
         {"performance", "performance upgrades", "performance upgrade"},
     ),
     ("cases", {"cases", "custom-cases", "case"}, {"cases", "custom cases", "custom case"}),
+    (
+        "bargain-shelf",
+        {"bargain-shelf", "bargen-shelf"},
+        {"bargain shelf", "bargen shelf"},
+    ),
 )
 
 

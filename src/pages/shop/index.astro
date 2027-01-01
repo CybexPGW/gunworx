@@ -91,6 +91,7 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
       <div class="product-grid" id="product-grid">
         {products.map((product) => <ProductCard product={product} />)}
       </div>
+      <p class="bargain-empty" id="bargain-empty" hidden>No bargain items right now. Check back soon.</p>
 
       <!-- FFL Reminder -->
       <div class="ffl-banner">
@@ -109,7 +110,13 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
     // Category Filter
     const filterBtns = document.querySelectorAll('.category-btn[data-category]');
     const cards = document.querySelectorAll('.product-card[data-category]');
+    const bargainEmpty = document.getElementById('bargain-empty');
     const cardCategories = (card) => (card.dataset.categories || card.dataset.category || '').split(/\s+/).filter(Boolean);
+    const visibleCount = () => [...cards].filter((card) => card.style.display !== 'none').length;
+    const updateBargainEmpty = (cat) => {
+      if (!bargainEmpty) return;
+      bargainEmpty.hidden = !(cat === 'bargain-shelf' && visibleCount() === 0);
+    };
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -123,6 +130,7 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
             card.style.display = 'none';
           }
         });
+        updateBargainEmpty(cat);
       });
     });
 
@@ -139,6 +147,8 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
         const text = (card.textContent || '').toLowerCase();
         card.style.display = text.includes(urlQuery) ? '' : 'none';
       });
+      const activeCat = document.querySelector('.category-btn.active[data-category]')?.dataset.category || 'all';
+      updateBargainEmpty(activeCat);
     }
   </script>
 
@@ -147,6 +157,19 @@ import ComplianceNotice from '../../components/ComplianceNotice.astro';
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
       gap: var(--space-xl);
+    }
+    .bargain-empty {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      border: 1px dashed var(--cpg-steel);
+      border-radius: var(--radius-md);
+      text-align: center;
+      background: var(--cpg-dark);
+      color: var(--cpg-light);
+    }
+    .bargain-empty[hidden] {
+      display: none;
     }
   </style>
 </BaseLayout>

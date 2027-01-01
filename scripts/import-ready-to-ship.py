@@ -296,6 +296,8 @@ SHOP_SLUGS = {
     "cases",
     "custom-cases",
     "case",
+    "bargain-shelf",
+    "bargen-shelf",
 }
 SHOP_NAMES = {
     "accessories",
@@ -315,6 +317,8 @@ SHOP_NAMES = {
     "cases",
     "custom cases",
     "custom case",
+    "bargain shelf",
+    "bargen shelf",
 }
 RIFLE_SLUGS = PREOWNED_SLUGS | NEW_BUILD_SLUGS | {RTS_SLUG}
 
