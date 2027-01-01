@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { products, categories, productCategories, type Product } from '../../data/products';
+import { products, categoryName, productCategories, type Product } from '../../data/products';
 import ComplianceNotice from '../../components/ComplianceNotice.astro';
 import BackorderNote from '../../components/BackorderNote.astro';
 
@@ -12,8 +12,9 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: Product };
-const categoryName = categories.find(c => c.slug === product.category)?.name || product.category;
 const chips = productCategories(product);
+const categoryLinks = chips.map((slug) => ({ slug, name: categoryName(slug) }));
+const primaryCategoryName = categoryName(product.category);
 const relatedProducts = products.filter(p => p.id !== product.id && productCategories(p).some((c) => chips.includes(c))).slice(0, 3);
 const images = product.images?.length ? product.images : [product.image];
 const brandName = /arken/i.test(product.name)
@@ -39,7 +40,7 @@ const brandName = /arken/i.test(product.name)
         "name": product.name,
         "description": product.fullDescription?.length ? product.fullDescription.join(' ') : product.description,
         "sku": product.sku || undefined,
-        "category": categoryName,
+        "category": primaryCategoryName,
         "image": images.map((img) => `https://cybexprecisiongunworx.com${img}`),
         "brand": {
           "@type": "Brand",
@@ -83,7 +84,12 @@ const brandName = /arken/i.test(product.name)
         <span>/</span>
         <a href="/shop/">Shop</a>
         <span>/</span>
-        <a href={`/shop/?category=${product.category}`}>{categoryName}</a>
+        {categoryLinks.map((cat, idx) => (
+          <>
+            {idx > 0 && <span>/</span>}
+            <a href={`/shop/?category=${cat.slug}`}>{cat.name}</a>
+          </>
+        ))}
         <span>/</span>
         <span style="color: var(--cpg-light);">{product.name}</span>
       </div>
@@ -119,7 +125,7 @@ const brandName = /arken/i.test(product.name)
         </div>
 
         <div class="product-detail-info">
-          <span class="product-category" style="margin-bottom: var(--space-sm);">{categoryName}</span>
+          <span class="product-category" style="margin-bottom: var(--space-sm);">{categoryLinks.map((cat) => cat.name).join(' · ')}</span>
           <h1>{product.name}</h1>
           <div class="product-detail-price">${product.price.toFixed(2)}</div>
           {product.backordered && <BackorderNote name={product.name} url={`/shop/${product.slug}/`} />}
@@ -178,7 +184,7 @@ const brandName = /arken/i.test(product.name)
                   <img src={rp.image} alt={rp.name} loading="lazy" style="object-fit: contain; padding: 12px;" />
                 </a>
                 <div class="product-card-body">
-                  <span class="product-category">{categories.find(c => c.slug === rp.category)?.name}</span>
+                  <span class="product-category">{categoryName(rp.category)}</span>
                   <h3 class="product-name"><a href={`/shop/${rp.slug}/`}>{rp.name}</a></h3>
                   <div class="product-footer">
                     <div class="product-price">${rp.price.toFixed(2)}</div>

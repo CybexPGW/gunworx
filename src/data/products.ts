@@ -40,6 +40,7 @@ export const categories = [
   { name: 'Cleaning & Maintenance', slug: 'cleaning-maintenance' },
   { name: 'Performance Upgrades', slug: 'performance-upgrades' },
   { name: 'Custom Cases', slug: 'cases' },
+  { name: 'Bargain Shelf', slug: 'bargain-shelf' },
 ];
 
 export const products: Product[] = data as Product[];
@@ -47,6 +48,10 @@ export const products: Product[] = data as Product[];
 /** Shop chips a product appears under. */
 export const productCategories = (product: Product) =>
   product.categories?.length ? product.categories : [product.category];
+
+/** Display name for a shop chip slug. */
+export const categoryName = (slug: string) =>
+  categories.find((c) => c.slug === slug)?.name ?? slug;
 
 /** Shop items whose WooCommerce category is Performance. */
 export const performanceUpgrades = products.filter((p) => productCategories(p).includes('performance-upgrades'));
